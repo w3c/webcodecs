@@ -6085,10 +6085,12 @@ interface ImageDecoder {
     1. Assign `true` to {{ImageDecoder/[[closed]]}}.
     2. Clear {{ImageDecoder/[[codec implementation]]}} and release associated
         [=system resources=].
-    3. If {{ImageDecoder/[[ImageTrackList]]}} is empty, [=reject=]
-        {{ImageTrackList/[[ready promise]]}} with |exception|. Otherwise
-        perform these steps,
-        1. Remove all entries from {{ImageDecoder/[[ImageTrackList]]}}.
+    3. If {{ImageDecoder/[[ImageTrackList]]}}'s
+        {{ImageTrackList/[[track list]]}} [=list/is empty=], [=reject=]
+        {{ImageDecoder/[[ImageTrackList]]}}'s {{ImageTrackList/[[ready promise]]}}
+        with |exception|. Otherwise, perform these steps:
+        1. Remove all entries from {{ImageDecoder/[[ImageTrackList]]}}'s
+            {{ImageTrackList/[[track list]]}}.
         2. Assign `-1` to {{ImageDecoder/[[ImageTrackList]]}}'s
             {{ImageTrackList/[[selected index]]}}.
     4. If {{ImageDecoder/[[complete]]}} is false, [=reject=]
