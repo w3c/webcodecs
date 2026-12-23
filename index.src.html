@@ -5686,6 +5686,7 @@ interface ImageDecoder {
     running these steps:
     1. Enqueue the following steps to the {{ImageDecoder/[[codec work queue]]}}:
         1. Run the [=ImageDecoder/Establish Tracks=] algorithm.
+    2. Return `"processed"`.
 
 ### Attributes ### {#imagedecoder-attributes}
 : <dfn attribute for=ImageDecoder>type</dfn>
@@ -5744,6 +5745,7 @@ interface ImageDecoder {
             |promise|.
         3. Otherwise, run the [=Decode Complete Frame=] algorithm with
             |options|.{{ImageDecodeOptions/frameIndex}} and |promise|.
+    2. Return `"processed"`.
 
 : <dfn method for=ImageDecoder>reset()</dfn>
 :: Immediately aborts all pending work.
@@ -6354,6 +6356,7 @@ interface ImageTrack {
             {{ImageDecoder/[[internal selected track index]]}}.
         2. Remove all entries from
             {{ImageDecoder/[[progressive frame generations]]}}.
+    2. Return `"processed"`.
 
 Resource Reclamation{#resource-reclamation}
 ==============================================
