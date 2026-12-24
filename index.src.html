@@ -3024,10 +3024,11 @@ dictionary AudioDataInit {
 :: The duration, in microseconds, for this {{AudioData}}.
 
     The {{AudioData/duration}} getter steps are to:
-    1. Let |microsecondsPerSecond| be `1,000,000`.
-    2. Let |durationInSeconds| be the result of dividing
+    1. If {{platform object/[[Detached]]}} is `true`, return `0`.
+    2. Let |microsecondsPerSecond| be `1,000,000`.
+    3. Let |durationInSeconds| be the result of dividing
         {{AudioData/[[number of frames]]}} by {{AudioData/[[sample rate]]}}.
-    3. Return the product of |durationInSeconds| and |microsecondsPerSecond|.
+    4. Return the product of |durationInSeconds| and |microsecondsPerSecond|.
 
 ### Methods ###{#audiodata-methods}
 : <dfn method for=AudioData>allocationSize(|options|)</dfn>
