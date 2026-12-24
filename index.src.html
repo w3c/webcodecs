@@ -3745,9 +3745,10 @@ dictionary VideoFrameMetadata {
                 {{VideoFrame/[[display width]]}}.
             2. Assign {{VideoFrame/[[visible width]]}} to
                 {{VideoFrame/[[display height]]}}.
-    8. Assign |init|'s {{VideoFrameBufferInit/timestamp}} and
-        {{VideoFrameBufferInit/duration}} to {{VideoFrame/[[timestamp]]}} and
-        {{VideoFrame/[[duration]]}} respectively.
+    8. Assign |init|'s {{VideoFrameBufferInit/timestamp}} to
+        {{VideoFrame/[[timestamp]]}}. If {{VideoFrameBufferInit/duration}}
+        [=map/exists=] in |init|, assign it to {{VideoFrame/[[duration]]}}.
+        Otherwise, assign `null` to {{VideoFrame/[[duration]]}}.
     9. Let |colorSpace| be `undefined`.
     10. If |init|.{{VideoFrameBufferInit/colorSpace}} [=map/exists=], assign its
         value to |colorSpace|.
@@ -4142,7 +4143,8 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
     10. Run the [=VideoFrame/Initialize Visible Rect, Orientation, and Display Size=]
         algorithm with |init|, |frame|, |defaultVisibleRect|,
         |defaultDisplayWidth|, and |defaultDisplayHeight|.
-    11. Assign `init`.{{VideoFrameInit/duration}} to
+    11. If {{VideoFrameInit/duration}} [=map/exists=] in |init|, assign it to
+        |frame|'s {{VideoFrame/[[duration]]}}. Otherwise, assign `null` to
         |frame|'s {{VideoFrame/[[duration]]}}.
     12. Assign `init`.{{VideoFrameInit/timestamp}} to
         |frame|'s {{VideoFrame/[[timestamp]]}}.
