@@ -3048,7 +3048,7 @@ dictionary AudioDataInit {
         |copyElementCount|.
 
 : <dfn method for=AudioData>copyTo(|destination|, |options|)</dfn>
-:: Copies the samples from the specified plane of the {{AudioData}} to the
+:: Copies samples from the specified plane in the requested output format to the
     destination buffer.
 
     When invoked, run these steps:
@@ -3065,13 +3065,12 @@ dictionary AudioDataInit {
         greater than `destination.byteLength`, throw a {{RangeError}}.
     7. Let |resource| be the [=media resource=] referenced by
         {{AudioData/[[resource reference]]}}.
-    8. Let |planeFrames| be the region of |resource| corresponding to
-        |options|.{{AudioDataCopyToOptions/planeIndex}}.
+    8. Let |planeFrames| be the plane at index
+        |options|.{{AudioDataCopyToOptions/planeIndex}} in the samples of
+        |resource| as represented in |destFormat|.
     9. Copy elements of |planeFrames| into |destination|, starting with the
         [=frame=] positioned at |options|.{{AudioDataCopyToOptions/frameOffset}}
-        and stopping after |copyElementCount| samples have been copied. If
-        |destFormat| does not equal {{AudioData/[[format]]}}, convert elements
-        to the |destFormat| {{AudioSampleFormat}} while making the copy.
+        and stopping after |copyElementCount| samples have been copied.
 
 : <dfn method for=AudioData>clone()</dfn>
 :: Creates a new AudioData with a reference to the same [=media resource=].
@@ -3107,8 +3106,7 @@ dictionary AudioDataInit {
         throw a {{NotSupportedError}} {{DOMException}}.
         Conversion to {{f32-planar}} <em class="rfc2119">MUST</em> always be
         supported.
-    6. Let |frameCount| be the number of frames in the plane identified by
-        |options|.{{AudioDataCopyToOptions/planeIndex}}.
+    6. Let |frameCount| be {{AudioData/[[number of frames]]}}.
     7. If |options|.{{AudioDataCopyToOptions/frameOffset}} is greater than or
         equal to |frameCount|, throw a {{RangeError}}.
     8. Let |copyFrameCount| be the difference of subtracting
@@ -3222,10 +3220,10 @@ dictionary AudioDataCopyToOptions {
 </xmp>
 
 : <dfn dict-member for=AudioDataCopyToOptions>planeIndex</dfn>
-:: The index identifying the plane to copy from.
+:: The index identifying the plane to copy in the output format.
 
 : <dfn dict-member for=AudioDataCopyToOptions>frameOffset</dfn>
-:: An offset into the source plane data indicating which [=frame=] to begin
+:: An offset into the audio data indicating which [=frame=] to begin
     copying from. Defaults to `0`.
 
 : <dfn dict-member for=AudioDataCopyToOptions>frameCount</dfn>
