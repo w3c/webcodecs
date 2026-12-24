@@ -2660,7 +2660,7 @@ enum EncodedAudioChunkType {
 1. If |init|.{{EncodedAudioChunkInit/transfer}} contains more than one reference
      to the same {{ArrayBuffer}}, then throw a {{DataCloneError}} {{DOMException}}.
 2. For each |transferable| in |init|.{{EncodedAudioChunkInit/transfer}}:
-     1. If {{platform object/[[Detached]]}} internal slot is `true`,
+     1. If |transferable| is [=BufferSource/detached=],
          then throw a {{DataCloneError}} {{DOMException}}.
 3. Let |chunk| be a new {{EncodedAudioChunk}} object, initialized as follows
     1. Assign `init.type` to {{EncodedAudioChunk/[[type]]}}.
@@ -2766,7 +2766,7 @@ enum EncodedVideoChunkType {
 1. If |init|.{{EncodedVideoChunkInit/transfer}} contains more than one reference
      to the same {{ArrayBuffer}}, then throw a {{DataCloneError}} {{DOMException}}.
 2. For each |transferable| in |init|.{{EncodedVideoChunkInit/transfer}}:
-     1. If {{platform object/[[Detached]]}} internal slot is `true`,
+     1. If |transferable| is [=BufferSource/detached=],
          then throw a {{DataCloneError}} {{DOMException}}.
 3. Let |chunk| be a new {{EncodedVideoChunk}} object, initialized as follows
     1. Assign `init.type` to {{EncodedVideoChunk/[[type]]}}.
@@ -2957,7 +2957,7 @@ dictionary AudioDataInit {
 2. If |init|.{{AudioDataInit/transfer}} contains more than one reference
      to the same {{ArrayBuffer}}, then throw a {{DataCloneError}} {{DOMException}}.
 3. For each |transferable| in |init|.{{AudioDataInit/transfer}}:
-     1. If {{platform object/[[Detached]]}} internal slot is `true`,
+     1. If |transferable| is [=BufferSource/detached=],
          then throw a {{DataCloneError}} {{DOMException}}.
 4. Let |frame| be a new {{AudioData}} object, initialized as follows:
     1. Assign `false` to {{platform object/[[Detached]]}}.
@@ -3674,7 +3674,7 @@ dictionary VideoFrameMetadata {
 12. If |init|.{{VideoFrameBufferInit/transfer}} contains more than one reference
      to the same {{ArrayBuffer}}, then throw a {{DataCloneError}} {{DOMException}}.
 13. For each |transferable| in |init|.{{VideoFrameBufferInit/transfer}}:
-     1. If {{platform object/[[Detached]]}} internal slot is `true`,
+     1. If |transferable| is [=BufferSource/detached=],
          then throw a {{DataCloneError}} {{DOMException}}.
 14. If |init|.{{VideoFrameBufferInit/transfer}} contains an {{ArrayBuffer}}
     referenced by |data| the User Agent <em class="rfc2119">MAY</em> choose to:
@@ -5608,7 +5608,7 @@ interface ImageDecoder {
     2. If |init|.{{ImageDecoderInit/transfer}} contains more than one reference
         to the same {{ArrayBuffer}}, then throw a {{DataCloneError}} {{DOMException}}.
     3. For each |transferable| in |init|.{{ImageDecoderInit/transfer}}:
-        1. If {{platform object/[[Detached]]}} internal slot is `true`,
+        1. If |transferable| is [=BufferSource/detached=],
             then throw a {{DataCloneError}} {{DOMException}}.
     4. Let |d| be a new {{ImageDecoder}} object. In the steps below, all
         mentions of {{ImageDecoder}} members apply to |d| unless stated
