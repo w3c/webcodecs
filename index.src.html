@@ -5797,6 +5797,11 @@ interface ImageDecoder {
         : [=read request/close steps=]
         :: 1. Assign `true` to {{ImageDecoder/[[complete]]}}
             2. [=Resolve=] {{ImageDecoder/[[completed promise]]}}.
+            3. If {{ImageDecoder/[[closed]]}} is `false`,
+                {{ImageDecoder/[[tracks established]]}} is `false`, and
+                {{ImageDecoder/[[encoded data]]}} does not contain enough data to
+                determine the number of tracks, run the [=Establish Tracks=]
+                algorithm.
 
         : [=read request/error steps=]
         :: 1. [=Queue a task=] to run the [=ImageDecoder/Close ImageDecoder=]
