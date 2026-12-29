@@ -5798,9 +5798,8 @@ interface ImageDecoder {
         :: 1. Assign `true` to {{ImageDecoder/[[complete]]}}
             2. [=Resolve=] {{ImageDecoder/[[completed promise]]}}.
             3. If {{ImageDecoder/[[closed]]}} is `false` and
-                {{ImageDecoder/[[encoded data]]}} does not contain enough data
-                to determine the number of tracks, run the [=Establish Tracks=]
-                algorithm.
+                {{ImageDecoder/[[tracks established]]}} is `false`, run the
+                [=Establish Tracks=] algorithm.
 
         : [=read request/error steps=]
         :: 1. [=Queue a task=] to run the [=ImageDecoder/Close ImageDecoder=]
@@ -5817,8 +5816,11 @@ interface ImageDecoder {
             [=ImageDecoder/Close ImageDecoder=] algorithm with a
             {{InvalidStateError}} {{DOMException}}.
         2. Abort these steps.
-    3. If the number of tracks is found to be `0`, [=queue a task=] to run the
-        [=ImageDecoder/Close ImageDecoder=] algorithm and abort these steps.
+    3. If the number of tracks is found to be `0`:
+        1. [=Queue a task=] to perform the following steps:
+            1. If {{ImageDecoder/[[closed]]}} is `true`, abort these steps.
+            2. Run the [=ImageDecoder/Close ImageDecoder=] algorithm.
+        2. Abort these steps.
     4. Let |newTrackList| be a new [=list=].
     5. For each |image track| found in {{ImageDecoder/[[encoded data]]}}:
         1. Let |newTrack| be a new {{ImageTrack}}, initialized as follows:
