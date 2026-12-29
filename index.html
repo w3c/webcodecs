@@ -7,7 +7,7 @@
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
   <meta content="Bikeshed version b7db7e507, updated Mon Dec 21 19:47:47 2026 -0800" name="generator">
   <link href="https://www.w3.org/TR/webcodecs/" rel="canonical">
-  <meta content="b4638e67f4fde989303406e2f7832bf1fbe7db71" name="revision">
+  <meta content="06f4fe48370e75be6ec53cfc03221bc5b8dd6ba8" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>
@@ -692,7 +692,7 @@ pre[highlight], pre.highlight {
 </p>
    <h1 class="no-ref p-name" id="title">WebCodecs</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-12-28">28 December 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-29">29 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -8024,6 +8024,10 @@ internal slot.</p>
            <p>Assign <code>true</code> to <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-complete-slot" id="ref-for-dom-imagedecoder-complete-slot④">[[complete]]</a></code></p>
           <li data-md>
            <p><a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#resolve" id="ref-for-resolve①①">Resolve</a> <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-completed-promise-slot" id="ref-for-dom-imagedecoder-completed-promise-slot③">[[completed promise]]</a></code>.</p>
+          <li data-md>
+           <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot③">[[closed]]</a></code> is <code>false</code> and
+<code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot③">[[tracks established]]</a></code> is <code>false</code>, run the
+<a data-link-type="dfn" href="#imagedecoder-establish-tracks" id="ref-for-imagedecoder-establish-tracks②">Establish Tracks</a> algorithm.</p>
          </ol>
         <dt data-md><a data-link-type="dfn" href="https://streams.spec.whatwg.org/#read-request-error-steps" id="ref-for-read-request-error-steps">error steps</a>
         <dd data-md>
@@ -8041,7 +8045,7 @@ algorithm with a <code class="idl"><a data-link-type="idl" href="https://webidl.
      <p>Run these steps:</p>
      <ol>
       <li data-md>
-       <p>Assert <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot③">[[tracks established]]</a></code> is <code>false</code>.</p>
+       <p>Assert <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot④">[[tracks established]]</a></code> is <code>false</code>.</p>
       <li data-md>
        <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-encoded-data-slot" id="ref-for-dom-imagedecoder-encoded-data-slot⑧">[[encoded data]]</a></code> does not contain enough data to
 determine the number of tracks:</p>
@@ -8054,8 +8058,19 @@ determine the number of tracks:</p>
          <p>Abort these steps.</p>
        </ol>
       <li data-md>
-       <p>If the number of tracks is found to be <code>0</code>, <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-task" id="ref-for-queue-a-task④③">queue a task</a> to run the
-<a data-link-type="dfn" href="#imagedecoder-close-imagedecoder" id="ref-for-imagedecoder-close-imagedecoder⑤">Close ImageDecoder</a> algorithm and abort these steps.</p>
+       <p>If the number of tracks is found to be <code>0</code>:</p>
+       <ol>
+        <li data-md>
+         <p><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-task" id="ref-for-queue-a-task④③">Queue a task</a> to perform the following steps:</p>
+         <ol>
+          <li data-md>
+           <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot④">[[closed]]</a></code> is <code>true</code>, abort these steps.</p>
+          <li data-md>
+           <p>Run the <a data-link-type="dfn" href="#imagedecoder-close-imagedecoder" id="ref-for-imagedecoder-close-imagedecoder⑤">Close ImageDecoder</a> algorithm.</p>
+         </ol>
+        <li data-md>
+         <p>Abort these steps.</p>
+       </ol>
       <li data-md>
        <p>Let <var>newTrackList</var> be a new <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#list" id="ref-for-list①⑨">list</a>.</p>
       <li data-md>
@@ -8107,7 +8122,7 @@ slot.</p>
       <li data-md>
        <p>Assign <var>selectedTrackIndex</var> to <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-internal-selected-track-index-slot" id="ref-for-dom-imagedecoder-internal-selected-track-index-slot①">[[internal selected track index]]</a></code>.</p>
       <li data-md>
-       <p>Assign <code>true</code> to <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot④">[[tracks established]]</a></code>.</p>
+       <p>Assign <code>true</code> to <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot⑤">[[tracks established]]</a></code>.</p>
       <li data-md>
        <p><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-task" id="ref-for-queue-a-task④④">Queue a task</a> to perform the following steps:</p>
        <ol>
@@ -8158,7 +8173,7 @@ and a <dfn class="dfn-paneled" data-dfn-for="track update struct" data-dfn-type=
      <p>Run these steps:</p>
      <ol>
       <li data-md>
-       <p>Assert <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot⑤">[[tracks established]]</a></code> is <code>true</code>.</p>
+       <p>Assert <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot⑥">[[tracks established]]</a></code> is <code>true</code>.</p>
       <li data-md>
        <p>Let <var>trackChanges</var> be a new <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#list" id="ref-for-list②⓪">list</a>.</p>
       <li data-md>
@@ -8210,7 +8225,7 @@ and a <dfn class="dfn-paneled" data-dfn-for="track update struct" data-dfn-type=
     <dd data-md>
      <ol>
       <li data-md>
-       <p>Assert that <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot⑥">[[tracks established]]</a></code> is <code>true</code>.</p>
+       <p>Assert that <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot⑦">[[tracks established]]</a></code> is <code>true</code>.</p>
       <li data-md>
        <p>Assert that <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-internal-selected-track-index-slot" id="ref-for-dom-imagedecoder-internal-selected-track-index-slot②">[[internal selected track index]]</a></code> is not
 <code>-1</code>.</p>
@@ -8229,7 +8244,7 @@ completely decode <var>encodedFrame</var>.</p>
         <li data-md>
          <p><code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-complete" id="ref-for-dom-imagedecoder-complete④">complete</a></code> is <code>true</code>.</p>
         <li data-md>
-         <p><code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot③">[[closed]]</a></code> is <code>true</code>.</p>
+         <p><code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑤">[[closed]]</a></code> is <code>true</code>.</p>
        </ol>
       <li data-md>
        <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-encoded-data-slot" id="ref-for-dom-imagedecoder-encoded-data-slot①⑤">[[encoded data]]</a></code> is found to be malformed, run the
@@ -8299,7 +8314,7 @@ and <var>flip</var> to false.</p>
     <dd data-md>
      <ol>
       <li data-md>
-       <p>Assert that <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot⑦">[[tracks established]]</a></code> is <code>true</code>.</p>
+       <p>Assert that <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-tracks-established-slot" id="ref-for-dom-imagedecoder-tracks-established-slot⑧">[[tracks established]]</a></code> is <code>true</code>.</p>
       <li data-md>
        <p>Assert that <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-internal-selected-track-index-slot" id="ref-for-dom-imagedecoder-internal-selected-track-index-slot④">[[internal selected track index]]</a></code> is not
 <code>-1</code>.</p>
@@ -8324,7 +8339,7 @@ first):</p>
         <li data-md>
          <p><code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-complete" id="ref-for-dom-imagedecoder-complete⑤">complete</a></code> is <code>true</code>.</p>
         <li data-md>
-         <p><code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot④">[[closed]]</a></code> is <code>true</code>.</p>
+         <p><code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑥">[[closed]]</a></code> is <code>true</code>.</p>
        </ol>
       <li data-md>
        <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-encoded-data-slot" id="ref-for-dom-imagedecoder-encoded-data-slot②⓪">[[encoded data]]</a></code> is found to be malformed, run the
@@ -8411,7 +8426,7 @@ and <var>flip</var> to false.</p>
        <p><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-task" id="ref-for-queue-a-task④⑥">Queue a task</a> to perform these steps:</p>
        <ol>
         <li data-md>
-         <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑤">[[closed]]</a></code> is <code>true</code> or <var>promise</var> is not an
+         <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑦">[[closed]]</a></code> is <code>true</code> or <var>promise</var> is not an
 element of <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-pending-decode-promises-slot" id="ref-for-dom-imagedecoder-pending-decode-promises-slot③">[[pending decode promises]]</a></code>, abort these
 steps.</p>
         <li data-md>
@@ -8428,7 +8443,7 @@ steps.</p>
      <ol>
       <li data-md>
        <p>Assert that <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-complete" id="ref-for-dom-imagedecoder-complete⑥">complete</a></code> is <code>true</code> or
-<code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑥">[[closed]]</a></code> is <code>true</code>.</p>
+<code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑧">[[closed]]</a></code> is <code>true</code>.</p>
       <li data-md>
        <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-complete" id="ref-for-dom-imagedecoder-complete⑦">complete</a></code> is <code>true</code>, let <var>exception</var> be a
     <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#exceptiondef-rangeerror" id="ref-for-exceptiondef-rangeerror⑤">RangeError</a></code>. Otherwise, let <var>exception</var> be an
@@ -8437,7 +8452,7 @@ steps.</p>
        <p><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-task" id="ref-for-queue-a-task④⑦">Queue a task</a> to perform these steps:</p>
        <ol>
         <li data-md>
-         <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑦">[[closed]]</a></code> is <code>true</code> or <var>promise</var> is not an
+         <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑨">[[closed]]</a></code> is <code>true</code> or <var>promise</var> is not an
 element of <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-pending-decode-promises-slot" id="ref-for-dom-imagedecoder-pending-decode-promises-slot⑥">[[pending decode promises]]</a></code>, abort these
 steps.</p>
         <li data-md>
@@ -8456,7 +8471,7 @@ steps.</p>
        <p><a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-task" id="ref-for-queue-a-task④⑧">Queue a task</a> to perform these steps:</p>
        <ol>
         <li data-md>
-         <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑧">[[closed]]</a></code>, abort these steps.</p>
+         <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot①⓪">[[closed]]</a></code>, abort these steps.</p>
         <li data-md>
          <p>Run the <a data-link-type="dfn" href="#imagedecoder-close-imagedecoder" id="ref-for-imagedecoder-close-imagedecoder⑥">Close ImageDecoder</a> algorithm with an
 <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#encodingerror" id="ref-for-encodingerror④">EncodingError</a></code> <code class="idl"><a data-link-type="idl" href="https://webidl.spec.whatwg.org/#idl-DOMException" id="ref-for-idl-DOMException⑤④">DOMException</a></code>.</p>
@@ -8494,7 +8509,7 @@ decoding operation.</p>
       <li data-md>
        <p>Run the <a data-link-type="dfn" href="#imagedecoder-reset-imagedecoder" id="ref-for-imagedecoder-reset-imagedecoder①">Reset ImageDecoder</a> algorithm with <var>exception</var>.</p>
       <li data-md>
-       <p>Assign <code>true</code> to <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot⑨">[[closed]]</a></code>.</p>
+       <p>Assign <code>true</code> to <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot①①">[[closed]]</a></code>.</p>
       <li data-md>
        <p>Clear <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-codec-implementation-slot" id="ref-for-dom-imagedecoder-codec-implementation-slot⑨">[[codec implementation]]</a></code> and release associated
 <a data-link-type="dfn" href="#system-resources" id="ref-for-system-resources⑨">system resources</a>.</p>
@@ -8747,7 +8762,7 @@ frames.</p>
      <p>The <code class="idl"><a data-link-type="idl" href="#dom-imagetrack-selected" id="ref-for-dom-imagetrack-selected②">selected</a></code> setter steps are:</p>
      <ol>
       <li data-md>
-       <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagetrack-imagedecoder-slot" id="ref-for-dom-imagetrack-imagedecoder-slot①">[[ImageDecoder]]</a></code>’s <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot①⓪">[[closed]]</a></code> slot is
+       <p>If <code class="idl"><a data-link-type="idl" href="#dom-imagetrack-imagedecoder-slot" id="ref-for-dom-imagetrack-imagedecoder-slot①">[[ImageDecoder]]</a></code>’s <code class="idl"><a data-link-type="idl" href="#dom-imagedecoder-closed-slot" id="ref-for-dom-imagedecoder-closed-slot①②">[[closed]]</a></code> slot is
 <code>true</code>, abort these steps.</p>
       <li data-md>
        <p>Let <var>newValue</var> be <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#the-given-value" id="ref-for-the-given-value">the given value</a>.</p>
@@ -11500,7 +11515,7 @@ let dfnPanelData = {
 "dom-imagedecodeoptions-completeframesonly": {"dfnID":"dom-imagedecodeoptions-completeframesonly","dfnText":"completeFramesOnly","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecodeoptions-completeframesonly"}],"title":"10.2.4. Methods"},{"refs":[{"id":"ref-for-dom-imagedecodeoptions-completeframesonly①"},{"id":"ref-for-dom-imagedecodeoptions-completeframesonly②"},{"id":"ref-for-dom-imagedecodeoptions-completeframesonly③"}],"title":"10.4. ImageDecodeOptions Dictionary"},{"refs":[{"id":"ref-for-dom-imagedecodeoptions-completeframesonly④"}],"title":"10.5. ImageDecodeResult Dictionary"}],"url":"#dom-imagedecodeoptions-completeframesonly"},
 "dom-imagedecodeoptions-frameindex": {"dfnID":"dom-imagedecodeoptions-frameindex","dfnText":"frameIndex","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecodeoptions-frameindex"},{"id":"ref-for-dom-imagedecodeoptions-frameindex①"}],"title":"10.2.4. Methods"},{"refs":[{"id":"ref-for-dom-imagedecodeoptions-frameindex②"},{"id":"ref-for-dom-imagedecodeoptions-frameindex③"}],"title":"10.4. ImageDecodeOptions Dictionary"}],"url":"#dom-imagedecodeoptions-frameindex"},
 "dom-imagedecoder-close": {"dfnID":"dom-imagedecoder-close","dfnText":"close()","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-close"}],"title":"10.2. ImageDecoder Interface"}],"url":"#dom-imagedecoder-close"},
-"dom-imagedecoder-closed-slot": {"dfnID":"dom-imagedecoder-closed-slot","dfnText":"[[closed]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-closed-slot"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-dom-imagedecoder-closed-slot①"}],"title":"10.2.4. Methods"},{"refs":[{"id":"ref-for-dom-imagedecoder-closed-slot②"},{"id":"ref-for-dom-imagedecoder-closed-slot③"},{"id":"ref-for-dom-imagedecoder-closed-slot④"},{"id":"ref-for-dom-imagedecoder-closed-slot⑤"},{"id":"ref-for-dom-imagedecoder-closed-slot⑥"},{"id":"ref-for-dom-imagedecoder-closed-slot⑦"},{"id":"ref-for-dom-imagedecoder-closed-slot⑧"},{"id":"ref-for-dom-imagedecoder-closed-slot⑨"}],"title":"10.2.5. Algorithms"},{"refs":[{"id":"ref-for-dom-imagedecoder-closed-slot①⓪"}],"title":"10.7.2. Attributes"}],"url":"#dom-imagedecoder-closed-slot"},
+"dom-imagedecoder-closed-slot": {"dfnID":"dom-imagedecoder-closed-slot","dfnText":"[[closed]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-closed-slot"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-dom-imagedecoder-closed-slot①"}],"title":"10.2.4. Methods"},{"refs":[{"id":"ref-for-dom-imagedecoder-closed-slot②"},{"id":"ref-for-dom-imagedecoder-closed-slot③"},{"id":"ref-for-dom-imagedecoder-closed-slot④"},{"id":"ref-for-dom-imagedecoder-closed-slot⑤"},{"id":"ref-for-dom-imagedecoder-closed-slot⑥"},{"id":"ref-for-dom-imagedecoder-closed-slot⑦"},{"id":"ref-for-dom-imagedecoder-closed-slot⑧"},{"id":"ref-for-dom-imagedecoder-closed-slot⑨"},{"id":"ref-for-dom-imagedecoder-closed-slot①⓪"},{"id":"ref-for-dom-imagedecoder-closed-slot①①"}],"title":"10.2.5. Algorithms"},{"refs":[{"id":"ref-for-dom-imagedecoder-closed-slot①②"}],"title":"10.7.2. Attributes"}],"url":"#dom-imagedecoder-closed-slot"},
 "dom-imagedecoder-codec-implementation-slot": {"dfnID":"dom-imagedecoder-codec-implementation-slot","dfnText":"[[codec implementation]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-codec-implementation-slot"}],"title":"10.2.1. Internal Slots"},{"refs":[{"id":"ref-for-dom-imagedecoder-codec-implementation-slot①"},{"id":"ref-for-dom-imagedecoder-codec-implementation-slot②"},{"id":"ref-for-dom-imagedecoder-codec-implementation-slot③"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-dom-imagedecoder-codec-implementation-slot④"},{"id":"ref-for-dom-imagedecoder-codec-implementation-slot⑤"},{"id":"ref-for-dom-imagedecoder-codec-implementation-slot⑥"},{"id":"ref-for-dom-imagedecoder-codec-implementation-slot⑦"},{"id":"ref-for-dom-imagedecoder-codec-implementation-slot⑧"},{"id":"ref-for-dom-imagedecoder-codec-implementation-slot⑨"}],"title":"10.2.5. Algorithms"}],"url":"#dom-imagedecoder-codec-implementation-slot"},
 "dom-imagedecoder-codec-work-queue-slot": {"dfnID":"dom-imagedecoder-codec-work-queue-slot","dfnText":"[[codec work queue]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-codec-work-queue-slot"},{"id":"ref-for-dom-imagedecoder-codec-work-queue-slot①"},{"id":"ref-for-dom-imagedecoder-codec-work-queue-slot②"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-dom-imagedecoder-codec-work-queue-slot③"}],"title":"10.2.4. Methods"},{"refs":[{"id":"ref-for-dom-imagedecoder-codec-work-queue-slot④"}],"title":"10.7.2. Attributes"}],"url":"#dom-imagedecoder-codec-work-queue-slot"},
 "dom-imagedecoder-complete": {"dfnID":"dom-imagedecoder-complete","dfnText":"complete","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-complete"}],"title":"10.2. ImageDecoder Interface"},{"refs":[{"id":"ref-for-dom-imagedecoder-complete①"},{"id":"ref-for-dom-imagedecoder-complete②"}],"title":"10.2.3. Attributes"},{"refs":[{"id":"ref-for-dom-imagedecoder-complete③"},{"id":"ref-for-dom-imagedecoder-complete④"},{"id":"ref-for-dom-imagedecoder-complete⑤"},{"id":"ref-for-dom-imagedecoder-complete⑥"},{"id":"ref-for-dom-imagedecoder-complete⑦"}],"title":"10.2.5. Algorithms"},{"refs":[{"id":"ref-for-dom-imagedecoder-complete⑧"}],"title":"10.6.1. Internal Slots"}],"url":"#dom-imagedecoder-complete"},
@@ -11523,7 +11538,7 @@ let dfnPanelData = {
 "dom-imagedecoder-progressive-frame-generations-slot": {"dfnID":"dom-imagedecoder-progressive-frame-generations-slot","dfnText":"[[progressive frame generations]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-progressive-frame-generations-slot"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-dom-imagedecoder-progressive-frame-generations-slot①"},{"id":"ref-for-dom-imagedecoder-progressive-frame-generations-slot②"},{"id":"ref-for-dom-imagedecoder-progressive-frame-generations-slot③"},{"id":"ref-for-dom-imagedecoder-progressive-frame-generations-slot④"}],"title":"10.2.5. Algorithms"},{"refs":[{"id":"ref-for-dom-imagedecoder-progressive-frame-generations-slot⑤"}],"title":"10.7.2. Attributes"}],"url":"#dom-imagedecoder-progressive-frame-generations-slot"},
 "dom-imagedecoder-reset": {"dfnID":"dom-imagedecoder-reset","dfnText":"reset()","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-reset"}],"title":"10.2. ImageDecoder Interface"}],"url":"#dom-imagedecoder-reset"},
 "dom-imagedecoder-tracks": {"dfnID":"dom-imagedecoder-tracks","dfnText":"tracks","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-tracks"}],"title":"10.2. ImageDecoder Interface"},{"refs":[{"id":"ref-for-dom-imagedecoder-tracks①"}],"title":"10.2.3. Attributes"},{"refs":[{"id":"ref-for-dom-imagedecoder-tracks②"},{"id":"ref-for-dom-imagedecoder-tracks③"},{"id":"ref-for-dom-imagedecoder-tracks④"},{"id":"ref-for-dom-imagedecoder-tracks⑤"},{"id":"ref-for-dom-imagedecoder-tracks⑥"}],"title":"10.2.5. Algorithms"}],"url":"#dom-imagedecoder-tracks"},
-"dom-imagedecoder-tracks-established-slot": {"dfnID":"dom-imagedecoder-tracks-established-slot","dfnText":"[[tracks established]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-tracks-established-slot"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-dom-imagedecoder-tracks-established-slot①"}],"title":"10.2.4. Methods"},{"refs":[{"id":"ref-for-dom-imagedecoder-tracks-established-slot②"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot③"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot④"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot⑤"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot⑥"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot⑦"}],"title":"10.2.5. Algorithms"}],"url":"#dom-imagedecoder-tracks-established-slot"},
+"dom-imagedecoder-tracks-established-slot": {"dfnID":"dom-imagedecoder-tracks-established-slot","dfnText":"[[tracks established]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-tracks-established-slot"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-dom-imagedecoder-tracks-established-slot①"}],"title":"10.2.4. Methods"},{"refs":[{"id":"ref-for-dom-imagedecoder-tracks-established-slot②"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot③"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot④"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot⑤"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot⑥"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot⑦"},{"id":"ref-for-dom-imagedecoder-tracks-established-slot⑧"}],"title":"10.2.5. Algorithms"}],"url":"#dom-imagedecoder-tracks-established-slot"},
 "dom-imagedecoder-type": {"dfnID":"dom-imagedecoder-type","dfnText":"type","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-type"}],"title":"10.2. ImageDecoder Interface"},{"refs":[{"id":"ref-for-dom-imagedecoder-type①"}],"title":"10.2.3. Attributes"}],"url":"#dom-imagedecoder-type"},
 "dom-imagedecoder-type-slot": {"dfnID":"dom-imagedecoder-type-slot","dfnText":"[[type]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoder-type-slot"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-dom-imagedecoder-type-slot①"}],"title":"10.2.3. Attributes"}],"url":"#dom-imagedecoder-type-slot"},
 "dom-imagedecoderesult-complete": {"dfnID":"dom-imagedecoderesult-complete","dfnText":"complete","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-imagedecoderesult-complete"},{"id":"ref-for-dom-imagedecoderesult-complete①"},{"id":"ref-for-dom-imagedecoderesult-complete②"}],"title":"10.2.5. Algorithms"},{"refs":[{"id":"ref-for-dom-imagedecoderesult-complete③"}],"title":"10.4. ImageDecodeOptions Dictionary"},{"refs":[{"id":"ref-for-dom-imagedecoderesult-complete④"},{"id":"ref-for-dom-imagedecoderesult-complete⑤"}],"title":"10.5. ImageDecodeResult Dictionary"}],"url":"#dom-imagedecoderesult-complete"},
@@ -11824,7 +11839,7 @@ let dfnPanelData = {
 "imagedecoder-close-imagedecoder": {"dfnID":"imagedecoder-close-imagedecoder","dfnText":"Close ImageDecoder","external":false,"refSections":[{"refs":[{"id":"ref-for-imagedecoder-close-imagedecoder"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-imagedecoder-close-imagedecoder①"}],"title":"10.2.4. Methods"},{"refs":[{"id":"ref-for-imagedecoder-close-imagedecoder②"},{"id":"ref-for-imagedecoder-close-imagedecoder③"},{"id":"ref-for-imagedecoder-close-imagedecoder④"},{"id":"ref-for-imagedecoder-close-imagedecoder⑤"},{"id":"ref-for-imagedecoder-close-imagedecoder⑥"}],"title":"10.2.5. Algorithms"}],"url":"#imagedecoder-close-imagedecoder"},
 "imagedecoder-decode-complete-frame": {"dfnID":"imagedecoder-decode-complete-frame","dfnText":"Decode Complete Frame","external":false,"refSections":[{"refs":[{"id":"ref-for-imagedecoder-decode-complete-frame"}],"title":"10.2.4. Methods"}],"url":"#imagedecoder-decode-complete-frame"},
 "imagedecoder-decode-progressive-frame": {"dfnID":"imagedecoder-decode-progressive-frame","dfnText":"Decode Progressive Frame","external":false,"refSections":[{"refs":[{"id":"ref-for-imagedecoder-decode-progressive-frame"}],"title":"10.2.4. Methods"}],"url":"#imagedecoder-decode-progressive-frame"},
-"imagedecoder-establish-tracks": {"dfnID":"imagedecoder-establish-tracks","dfnText":"Establish Tracks","external":false,"refSections":[{"refs":[{"id":"ref-for-imagedecoder-establish-tracks"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-imagedecoder-establish-tracks①"}],"title":"10.2.5. Algorithms"}],"url":"#imagedecoder-establish-tracks"},
+"imagedecoder-establish-tracks": {"dfnID":"imagedecoder-establish-tracks","dfnText":"Establish Tracks","external":false,"refSections":[{"refs":[{"id":"ref-for-imagedecoder-establish-tracks"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-imagedecoder-establish-tracks①"},{"id":"ref-for-imagedecoder-establish-tracks②"}],"title":"10.2.5. Algorithms"}],"url":"#imagedecoder-establish-tracks"},
 "imagedecoder-fatally-reject-bad-data": {"dfnID":"imagedecoder-fatally-reject-bad-data","dfnText":"Fatally Reject Bad Data","external":false,"refSections":[{"refs":[{"id":"ref-for-imagedecoder-fatally-reject-bad-data"},{"id":"ref-for-imagedecoder-fatally-reject-bad-data①"},{"id":"ref-for-imagedecoder-fatally-reject-bad-data②"},{"id":"ref-for-imagedecoder-fatally-reject-bad-data③"}],"title":"10.2.5. Algorithms"}],"url":"#imagedecoder-fatally-reject-bad-data"},
 "imagedecoder-fetch-stream-data-loop": {"dfnID":"imagedecoder-fetch-stream-data-loop","dfnText":"Fetch Stream Data Loop","external":false,"refSections":[{"refs":[{"id":"ref-for-imagedecoder-fetch-stream-data-loop"}],"title":"10.2.2. Constructor"},{"refs":[{"id":"ref-for-imagedecoder-fetch-stream-data-loop①"}],"title":"10.2.5. Algorithms"}],"url":"#imagedecoder-fetch-stream-data-loop"},
 "imagedecoder-get-default-selected-track-index": {"dfnID":"imagedecoder-get-default-selected-track-index","dfnText":"Get Default Selected Track Index","external":false,"refSections":[{"refs":[{"id":"ref-for-imagedecoder-get-default-selected-track-index"}],"title":"10.2.5. Algorithms"},{"refs":[{"id":"ref-for-imagedecoder-get-default-selected-track-index①"}],"title":"10.3. ImageDecoderInit Dictionary"}],"url":"#imagedecoder-get-default-selected-track-index"},
