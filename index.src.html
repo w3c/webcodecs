@@ -1871,13 +1871,14 @@ NOTE: This algorithm will copy only the dictionary members that the User Agent
 
 Run these steps:
 1. Let |dictType| be the type of dictionary |config|.
-2. Let <var ignore=''>clone</var> be a new empty instance of |dictType|.
+2. Let |clone| be a new empty instance of |dictType|.
 3. For each dictionary member |m| defined on |dictType|:
     1. If |m| does not [=map/exist=] in |config|, then [=iteration/continue=].
     2. If `config[m]` is a nested dictionary, set `clone[m]` to the result of
         recursively running the <a>Clone Configuration</a> algorithm with
         `config[m]`.
     3. Otherwise, assign a copy of `config[m]` to `clone[m]`.
+4. Return |clone|.
 
 Note: This implements a "deep-copy". These configuration objects are
 frequently used as the input of asynchronous operations. Copying means that
