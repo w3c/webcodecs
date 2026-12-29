@@ -5506,8 +5506,7 @@ Background {#image-decoding-background}
 ImageDecoder Interface {#imagedecoder-interface}
 ------------------------------------------------
 
-<pre class='idl'>
-<xmp>
+<xmp class='idl'>
 [Exposed=(Window,DedicatedWorker), SecureContext]
 interface ImageDecoder {
   constructor(ImageDecoderInit init);
@@ -5524,7 +5523,6 @@ interface ImageDecoder {
   static Promise<boolean> isTypeSupported(DOMString type);
 };
 </xmp>
-</pre>
 
 ### Internal Slots ### {#imagedecoder-internal-slots}
 
@@ -5686,6 +5684,7 @@ interface ImageDecoder {
     running these steps:
     1. Enqueue the following steps to the {{ImageDecoder/[[codec work queue]]}}:
         1. Run the [=ImageDecoder/Establish Tracks=] algorithm.
+    2. Return `"processed"`.
 
 ### Attributes ### {#imagedecoder-attributes}
 : <dfn attribute for=ImageDecoder>type</dfn>
@@ -5744,6 +5743,7 @@ interface ImageDecoder {
             |promise|.
         3. Otherwise, run the [=Decode Complete Frame=] algorithm with
             |options|.{{ImageDecodeOptions/frameIndex}} and |promise|.
+    2. Return `"processed"`.
 
 : <dfn method for=ImageDecoder>reset()</dfn>
 :: Immediately aborts all pending work.
@@ -6083,10 +6083,12 @@ interface ImageDecoder {
     1. Assign `true` to {{ImageDecoder/[[closed]]}}.
     2. Clear {{ImageDecoder/[[codec implementation]]}} and release associated
         [=system resources=].
-    3. If {{ImageDecoder/[[ImageTrackList]]}} is empty, [=reject=]
-        {{ImageTrackList/[[ready promise]]}} with |exception|. Otherwise
-        perform these steps,
-        1. Remove all entries from {{ImageDecoder/[[ImageTrackList]]}}.
+    3. If {{ImageDecoder/[[ImageTrackList]]}}'s
+        {{ImageTrackList/[[track list]]}} [=list/is empty=], [=reject=]
+        {{ImageDecoder/[[ImageTrackList]]}}'s {{ImageTrackList/[[ready promise]]}}
+        with |exception|. Otherwise, perform these steps:
+        1. Remove all entries from {{ImageDecoder/[[ImageTrackList]]}}'s
+            {{ImageTrackList/[[track list]]}}.
         2. Assign `-1` to {{ImageDecoder/[[ImageTrackList]]}}'s
             {{ImageTrackList/[[selected index]]}}.
     4. If {{ImageDecoder/[[complete]]}} is false, [=reject=]
@@ -6094,8 +6096,7 @@ interface ImageDecoder {
 
 ImageDecoderInit Dictionary {#imagedecoderinit-interface}
 --------------------------------------------------------
-<pre class='idl'>
-<xmp>
+<xmp class='idl'>
 typedef (AllowSharedBufferSource or ReadableStream) ImageBufferSource;
 dictionary ImageDecoderInit {
   required DOMString type;
@@ -6107,7 +6108,6 @@ dictionary ImageDecoderInit {
   sequence<ArrayBuffer> transfer = [];
 };
 </xmp>
-</pre>
 
 To determine if an {{ImageDecoderInit}} is a <dfn>valid ImageDecoderInit</dfn>,
 run these steps:
@@ -6158,14 +6158,12 @@ string=] and for which the `type`, per Section 8.3.1 of [[RFC9110]], is
 
 ImageDecodeOptions Dictionary {#imagedecodeoptions-interface}
 ------------------------------------------------------------
-<pre class='idl'>
-<xmp>
+<xmp class='idl'>
 dictionary ImageDecodeOptions {
   [EnforceRange] unsigned long frameIndex = 0;
   boolean completeFramesOnly = true;
 };
 </xmp>
-</pre>
 
 : <dfn dict-member for=ImageDecodeOptions>frameIndex</dfn>
 :: The index of the frame to decode.
@@ -6197,14 +6195,12 @@ dictionary ImageDecodeOptions {
 
 ImageDecodeResult Dictionary {#imagedecoderesult-interface}
 ----------------------------------------------------------
-<pre class='idl'>
-<xmp>
+<xmp class='idl'>
 dictionary ImageDecodeResult {
   required VideoFrame image;
   required boolean complete;
 };
 </xmp>
-</pre>
 
 : <dfn dict-member for=ImageDecodeResult>image</dfn>
 :: The decoded image.
@@ -6219,8 +6215,7 @@ dictionary ImageDecodeResult {
 
 ImageTrackList Interface {#imagetracklist-interface}
 ----------------------------------------------------
-<pre class='idl'>
-<xmp>
+<xmp class='idl'>
 [Exposed=(Window,DedicatedWorker), SecureContext]
 interface ImageTrackList {
   getter ImageTrack (unsigned long index);
@@ -6231,7 +6226,6 @@ interface ImageTrackList {
   readonly attribute ImageTrack? selectedTrack;
 };
 </xmp>
-</pre>
 
 ### Internal Slots ### {#imagetracklist-internal-slots}
 : <dfn attribute for=ImageTrackList>[[ready promise]]</dfn>
@@ -6270,8 +6264,7 @@ interface ImageTrackList {
 
 ImageTrack Interface {#imagetrack-interface}
 --------------------------------------------
-<pre class='idl'>
-<xmp>
+<xmp class='idl'>
 [Exposed=(Window,DedicatedWorker), SecureContext]
 interface ImageTrack {
   readonly attribute boolean animated;
@@ -6280,7 +6273,6 @@ interface ImageTrack {
   attribute boolean selected;
 };
 </xmp>
-</pre>
 
 ### Internal Slots ### {#imagetrack-internal-slots}
 : <dfn attribute for=ImageTrack>\[[ImageDecoder]]</dfn>
@@ -6347,7 +6339,7 @@ interface ImageTrack {
     9. Assign |selectedIndex| to |parentTrackList|
         {{ImageTrackList/[[selected index]]}}.
     10. Run the [=ImageDecoder/Reset ImageDecoder=] algorithm on
-        {{ImageTrack/[[ImageDecoder]]}}.
+        {{ImageTrack/[[ImageDecoder]]}} with an {{AbortError}} {{DOMException}}.
     11. [=Queue a control message=] to {{ImageTrack/[[ImageDecoder]]}}'s
         [=control message queue=] to update the internal selected track
         index with |selectedIndex|.
@@ -6362,6 +6354,7 @@ interface ImageTrack {
             {{ImageDecoder/[[internal selected track index]]}}.
         2. Remove all entries from
             {{ImageDecoder/[[progressive frame generations]]}}.
+    2. Return `"processed"`.
 
 Resource Reclamation{#resource-reclamation}
 ==============================================
