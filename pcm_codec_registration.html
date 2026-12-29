@@ -5,9 +5,9 @@
   <title>Linear PCM WebCodecs Registration</title>
   <meta content="NOTE-ED" name="w3c-status">
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
-  <meta content="Bikeshed version e74aa0952, updated Fri Jun 5 23:16:28 2026 +0000" name="generator">
+  <meta content="Bikeshed version b7db7e507, updated Mon Dec 21 19:47:47 2026 -0800" name="generator">
   <link href="https://www.w3.org/TR/webcodecs-pcm-codec-registration/" rel="canonical">
-  <meta content="86d0dec6f1f17b4d686a76c64d69dd628a29a132" name="revision">
+  <meta content="9063fe38be32c98e2ee8d7bc9c887d6f5e9af94a" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -360,14 +360,17 @@ figure.table figcaption:not(.no-marker)::before {
     height: auto;
     max-height: 500px;
     overflow: auto;
+    margin: 0;
     padding: 0.5em 0.75em;
     font: small Helvetica Neue, sans-serif, Droid Sans Fallback;
     background: var(--dfnpanel-bg);
     color: var(--dfnpanel-text);
     border: outset 0.2em;
     white-space: normal; /* in case it's moved into a pre */
+    inset: auto;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
 }
-.dfn-panel:not(.on) { display: none; }
 .dfn-panel * { margin: 0; padding: 0; text-indent: 0; }
 .dfn-panel > b { display: block; }
 .dfn-panel a { color: var(--dfnpanel-text); }
@@ -387,6 +390,9 @@ figure.table figcaption:not(.no-marker)::before {
 .dfn-panel.activated {
     display: inline-block;
     position: fixed;
+    position-area: none;
+    top: auto;
+    right: auto;
     left: 8px;
     bottom: 2em;
     margin: 0 auto;
@@ -443,7 +449,8 @@ figure.table figcaption:not(.no-marker)::before {
     opacity: 1;
 }
 
-.dfn-paneled[role="button"] { cursor: help; }
+.dfn-paneled { cursor: help; }
+.dfn-paneled > .dfn-panelbutton { all: unset; }
 
 .highlighted {
     animation: target-fade 3s;
@@ -580,7 +587,7 @@ dfn > a.self-link::before      { content: "#"; }
 </p>
    <h1 class="no-ref p-name" id="title">Linear PCM WebCodecs Registration</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-06-08">8 June 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-29">29 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -694,7 +701,7 @@ formats is as follows.</p>
     <li data-md>
      <p>pcm-s16, using format <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#dom-audiosampleformat-s16" id="ref-for-dom-audiosampleformat-s16">s16</a></code></p>
     <li data-md>
-     <p>pcm-s24, using three <a href="https://webidl.spec.whatwg.org/#idl-octet">byte</a> (24-bit) <a data-link-type="dfn" href="https://w3c.github.io/webcodecs/#sample" id="ref-for-sample">samples</a> with
+     <p>pcm-s24, using <a data-link-type="dfn" href="https://w3c.github.io/webcodecs/#sample" id="ref-for-sample">samples</a> of three <a href="https://webidl.spec.whatwg.org/#idl-octet">bytes</a> (24 bits) with
 <a data-link-type="dfn" href="https://w3c.github.io/webcodecs/#interleaved" id="ref-for-interleaved">interleaved</a> <a href="https://w3c.github.io/webcodecs/#audio-buffer-arrangement">channel arrangement</a>.</p>
     <li data-md>
      <p>pcm-s32, using format <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#dom-audiosampleformat-s32" id="ref-for-dom-audiosampleformat-s32">s32</a></code></p>
@@ -703,7 +710,7 @@ formats is as follows.</p>
    </ul>
    <p class="note" role="note"><span class="marker">NOTE:</span> <a data-link-type="biblio" href="#biblio-webcodecs" title="WebCodecs">[WEBCODECS]</a> does not define a 24-bit <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#enumdef-audiosampleformat" id="ref-for-enumdef-audiosampleformat">AudioSampleFormat</a></code>. 24-bit
     samples are permitted within an <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#encodedaudiochunk" id="ref-for-encodedaudiochunk②">EncodedAudioChunk</a></code>, but such samples will
-    be "decoded" in <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#audiodata" id="ref-for-audiodata">AudioData</a></code> objects as either <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#dom-audiosampleformat-s32" id="ref-for-dom-audiosampleformat-s32①">s32</a></code> of <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#dom-audiosampleformat-f32" id="ref-for-dom-audiosampleformat-f32①">f32</a></code>. Please
+    be "decoded" in <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#audiodata" id="ref-for-audiodata">AudioData</a></code> objects as either <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#dom-audiosampleformat-s32" id="ref-for-dom-audiosampleformat-s32①">s32</a></code> or <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/webcodecs/#dom-audiosampleformat-f32" id="ref-for-dom-audiosampleformat-f32①">f32</a></code>. Please
     see <a href="https://w3c.github.io/webcodecs/#audio-samples-magnitude"><cite>WebCodecs</cite> § 9.3.2 Magnitude of the audio samples</a> for additional details.</p>
    <h2 class="heading settled" data-level="2" id="encodedaudiochunk-data"><span class="secno">2. </span><span class="content">EncodedAudioChunk data</span><a class="self-link" href="#encodedaudiochunk-data"></a></h2>
    <p>Linear pulse code modulation (linear PCM) describes a format where the audio
@@ -1002,33 +1009,23 @@ function parseHTML(markup) {
 {
 let dfnPanelData = {
 "08e6b53d": {"dfnID":"08e6b53d","dfnText":"AudioDecoderConfig","external":true,"refSections":[{"refs":[{"id":"ref-for-dictdef-audiodecoderconfig"}],"title":"3. AudioDecoderConfig description"}],"url":"https://w3c.github.io/webcodecs/#dictdef-audiodecoderconfig"},
-"11c3cc9f": {"dfnID":"11c3cc9f","dfnText":"interleaved","external":true,"refSections":[{"refs":[{"id":"ref-for-interleaved"}],"title":"1. Fully qualified codec strings"},{"refs":[{"id":"ref-for-interleaved\u2460"}],"title":"2. EncodedAudioChunk data"}],"url":"https://w3c.github.io/webcodecs/#interleaved"},
-"246a668e": {"dfnID":"246a668e","dfnText":"samples","external":true,"refSections":[{"refs":[{"id":"ref-for-sample"}],"title":"1. Fully qualified codec strings"},{"refs":[{"id":"ref-for-sample\u2460"},{"id":"ref-for-sample\u2461"}],"title":"2. EncodedAudioChunk data"}],"url":"https://w3c.github.io/webcodecs/#sample"},
+"11c3cc9f": {"dfnID":"11c3cc9f","dfnText":"interleaved","external":true,"refSections":[{"refs":[{"id":"ref-for-interleaved"}],"title":"1. Fully qualified codec strings"},{"refs":[{"id":"ref-for-interleaved①"}],"title":"2. EncodedAudioChunk data"}],"url":"https://w3c.github.io/webcodecs/#interleaved"},
+"246a668e": {"dfnID":"246a668e","dfnText":"samples","external":true,"refSections":[{"refs":[{"id":"ref-for-sample"}],"title":"1. Fully qualified codec strings"},{"refs":[{"id":"ref-for-sample①"},{"id":"ref-for-sample②"}],"title":"2. EncodedAudioChunk data"}],"url":"https://w3c.github.io/webcodecs/#sample"},
 "35395c67": {"dfnID":"35395c67","dfnText":"AudioSampleFormat","external":true,"refSections":[{"refs":[{"id":"ref-for-enumdef-audiosampleformat"}],"title":"1. Fully qualified codec strings"}],"url":"https://w3c.github.io/webcodecs/#enumdef-audiosampleformat"},
-"590cc552": {"dfnID":"590cc552","dfnText":"[[internal data]]","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-encodedaudiochunk-internal-data-slot"}],"title":"Unnumbered Section"},{"refs":[{"id":"ref-for-dom-encodedaudiochunk-internal-data-slot\u2460"}],"title":"2. EncodedAudioChunk data"}],"url":"https://w3c.github.io/webcodecs/#dom-encodedaudiochunk-internal-data-slot"},
+"590cc552": {"dfnID":"590cc552","dfnText":"[[internal data]]","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-encodedaudiochunk-internal-data-slot"}],"title":"Unnumbered Section"},{"refs":[{"id":"ref-for-dom-encodedaudiochunk-internal-data-slot①"}],"title":"2. EncodedAudioChunk data"}],"url":"https://w3c.github.io/webcodecs/#dom-encodedaudiochunk-internal-data-slot"},
 "71cccca5": {"dfnID":"71cccca5","dfnText":"s16","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-audiosampleformat-s16"}],"title":"1. Fully qualified codec strings"}],"url":"https://w3c.github.io/webcodecs/#dom-audiosampleformat-s16"},
-"8c3d7a21": {"dfnID":"8c3d7a21","dfnText":"f32","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-audiosampleformat-f32"},{"id":"ref-for-dom-audiosampleformat-f32\u2460"}],"title":"1. Fully qualified codec strings"}],"url":"https://w3c.github.io/webcodecs/#dom-audiosampleformat-f32"},
-"8ca40a84": {"dfnID":"8ca40a84","dfnText":"description","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-audiodecoderconfig-description"}],"title":"Unnumbered Section"},{"refs":[{"id":"ref-for-dom-audiodecoderconfig-description\u2460"}],"title":"3. AudioDecoderConfig description"}],"url":"https://w3c.github.io/webcodecs/#dom-audiodecoderconfig-description"},
+"8c3d7a21": {"dfnID":"8c3d7a21","dfnText":"f32","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-audiosampleformat-f32"},{"id":"ref-for-dom-audiosampleformat-f32①"}],"title":"1. Fully qualified codec strings"}],"url":"https://w3c.github.io/webcodecs/#dom-audiosampleformat-f32"},
+"8ca40a84": {"dfnID":"8ca40a84","dfnText":"description","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-audiodecoderconfig-description"}],"title":"Unnumbered Section"},{"refs":[{"id":"ref-for-dom-audiodecoderconfig-description①"}],"title":"3. AudioDecoderConfig description"}],"url":"https://w3c.github.io/webcodecs/#dom-audiodecoderconfig-description"},
 "b2b50670": {"dfnID":"b2b50670","dfnText":"\"key\"","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-encodedaudiochunktype-key"}],"title":"4. EncodedAudioChunk type"}],"url":"https://w3c.github.io/webcodecs/#dom-encodedaudiochunktype-key"},
-"ddafb265": {"dfnID":"ddafb265","dfnText":"EncodedAudioChunk","external":true,"refSections":[{"refs":[{"id":"ref-for-encodedaudiochunk"},{"id":"ref-for-encodedaudiochunk\u2460"}],"title":"Unnumbered Section"},{"refs":[{"id":"ref-for-encodedaudiochunk\u2461"}],"title":"1. Fully qualified codec strings"},{"refs":[{"id":"ref-for-encodedaudiochunk\u2462"}],"title":"2. EncodedAudioChunk data"},{"refs":[{"id":"ref-for-encodedaudiochunk\u2463"}],"title":"4. EncodedAudioChunk type"}],"url":"https://w3c.github.io/webcodecs/#encodedaudiochunk"},
-"ddb7e353": {"dfnID":"ddb7e353","dfnText":"s32","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-audiosampleformat-s32"},{"id":"ref-for-dom-audiosampleformat-s32\u2460"}],"title":"1. Fully qualified codec strings"}],"url":"https://w3c.github.io/webcodecs/#dom-audiosampleformat-s32"},
-"e3c4cd34": {"dfnID":"e3c4cd34","dfnText":"[[type]]","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-encodedaudiochunk-type-slot"}],"title":"Unnumbered Section"},{"refs":[{"id":"ref-for-dom-encodedaudiochunk-type-slot\u2460"}],"title":"4. EncodedAudioChunk type"}],"url":"https://w3c.github.io/webcodecs/#dom-encodedaudiochunk-type-slot"},
+"ddafb265": {"dfnID":"ddafb265","dfnText":"EncodedAudioChunk","external":true,"refSections":[{"refs":[{"id":"ref-for-encodedaudiochunk"},{"id":"ref-for-encodedaudiochunk①"}],"title":"Unnumbered Section"},{"refs":[{"id":"ref-for-encodedaudiochunk②"}],"title":"1. Fully qualified codec strings"},{"refs":[{"id":"ref-for-encodedaudiochunk③"}],"title":"2. EncodedAudioChunk data"},{"refs":[{"id":"ref-for-encodedaudiochunk④"}],"title":"4. EncodedAudioChunk type"}],"url":"https://w3c.github.io/webcodecs/#encodedaudiochunk"},
+"ddb7e353": {"dfnID":"ddb7e353","dfnText":"s32","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-audiosampleformat-s32"},{"id":"ref-for-dom-audiosampleformat-s32①"}],"title":"1. Fully qualified codec strings"}],"url":"https://w3c.github.io/webcodecs/#dom-audiosampleformat-s32"},
+"e3c4cd34": {"dfnID":"e3c4cd34","dfnText":"[[type]]","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-encodedaudiochunk-type-slot"}],"title":"Unnumbered Section"},{"refs":[{"id":"ref-for-dom-encodedaudiochunk-type-slot①"}],"title":"4. EncodedAudioChunk type"}],"url":"https://w3c.github.io/webcodecs/#dom-encodedaudiochunk-type-slot"},
 "ef90ef6c": {"dfnID":"ef90ef6c","dfnText":"AudioData","external":true,"refSections":[{"refs":[{"id":"ref-for-audiodata"}],"title":"1. Fully qualified codec strings"}],"url":"https://w3c.github.io/webcodecs/#audiodata"},
 "f26e6cf2": {"dfnID":"f26e6cf2","dfnText":"u8","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-audiosampleformat-u8"}],"title":"1. Fully qualified codec strings"}],"url":"https://w3c.github.io/webcodecs/#dom-audiosampleformat-u8"},
 };
 
 document.addEventListener("DOMContentLoaded", ()=>{
     genAllDfnPanels();
-
-    document.body.addEventListener("click", (e) => {
-        // If not handled already, just hide all dfn panels.
-        hideAllDfnPanels();
-    });
-});
-
-window.addEventListener("resize", () => {
-    // Pin any visible dfn panel
-    queryAll(".dfn-panel.on, .dfn-panel.activated").forEach(el=>positionDfnPanel(el));
 });
 
 function genAllDfnPanels() {
@@ -1040,16 +1037,17 @@ function genAllDfnPanels() {
             continue;
         }
         dfn.panelData = panelData;
-        insertDfnPopupAction(dfn);
+        genDfnPanel(dfn, panelData);
     }
 }
 
 function genDfnPanel(dfn, { dfnID, url, dfnText, refSections, external }) {
-    const dfnPanel = mk.aside({
-        class: "dfn-panel on",
+    const dfnPanel = mk.dialog({
+        class: "dfn-panel",
         id: `infopanel-for-${dfnID}`,
+        popover: "hint",
         "data-for": dfnID,
-        "aria-labelled-by":`infopaneltitle-for-${dfnID}`,
+        "aria-labelledby": `infopaneltitle-for-${dfnID}`,
         },
         mk.span({id:`infopaneltitle-for-${dfnID}`, style:"display:none"},
             `Info about the '${dfnText}' ${external?"external":""} reference.`),
@@ -1081,106 +1079,34 @@ function genDfnPanel(dfn, { dfnID, url, dfnText, refSections, external }) {
         event.stopPropagation();
         refocusOnTarget(event);
     });
-    dfnPanel.addEventListener('keydown', (event) => {
-        if(event.keyCode == 27) { // Escape key
-            hideDfnPanel({dfnPanel});
-            event.stopPropagation();
-            event.preventDefault();
+
+    dfnPanel.addEventListener('toggle', event=>{
+        if(event.newState == "closed") {
+            unpinDfnPanel(dfnPanel);
         }
     });
 
     dfnPanel.dfn = dfn;
     dfn.dfnPanel = dfnPanel;
+    dfn.after(dfnPanel);
+    const button = mk.button(
+        {
+            class:"dfn-panelbutton",
+            "popovertarget":dfnPanel.id
+        },
+        ...dfn.childNodes
+    );
+    dfn.append(button);
     return dfnPanel;
-}
-
-
-
-function hideAllDfnPanels() {
-    // Delete the currently-active dfn panel.
-    queryAll(".dfn-panel").forEach(dfnPanel=>hideDfnPanel({dfnPanel}));
-}
-
-function showDfnPanel(dfn) {
-    hideAllDfnPanels(); // Only display one at a time.
-
-    dfn.setAttribute("aria-expanded", "true");
-
-    const dfnPanel = genDfnPanel(dfn, dfn.panelData);
-
-    // Give the dfn a unique tabindex, and then
-    // give all the tabbable panel bits successive indexes.
-    let tabIndex = 100;
-    dfn.tabIndex = tabIndex++;
-    const tabbable = dfnPanel.querySelectorAll(":is(a, button)");
-    for (const el of tabbable) {
-        el.tabIndex = tabIndex++;
-    }
-
-    append(document.body, dfnPanel);
-    positionDfnPanel(dfnPanel);
-}
-
-function positionDfnPanel(dfnPanel) {
-    const dfn = dfnPanel.dfn;
-    const dfnPos = getBounds(dfn);
-    dfnPanel.style.top = dfnPos.bottom + "px";
-    dfnPanel.style.left = dfnPos.left + "px";
-
-    const panelPos = dfnPanel.getBoundingClientRect();
-    const panelMargin = 8;
-    const maxRight = document.body.parentNode.clientWidth - panelMargin;
-    if (panelPos.right > maxRight) {
-        const overflowAmount = panelPos.right - maxRight;
-        const newLeft = Math.max(panelMargin, dfnPos.left - overflowAmount);
-        dfnPanel.style.left = newLeft + "px";
-    }
 }
 
 function pinDfnPanel(dfnPanel) {
     // Switch it to "activated" state, which pins it.
     dfnPanel.classList.add("activated");
-    dfnPanel.style.position = "fixed";
-    dfnPanel.style.left = null;
-    dfnPanel.style.top = null;
 }
 
-function hideDfnPanel({dfn, dfnPanel}) {
-    if(!dfnPanel) dfnPanel = dfn.dfnPanel;
-    if(!dfn) dfn = dfnPanel.dfn;
-    dfn.dfnPanel = undefined;
-    dfnPanel.dfn = undefined;
-    dfn.setAttribute("aria-expanded", "false");
-    dfn.tabIndex = undefined;
-    dfnPanel.remove()
-}
-
-function toggleDfnPanel(dfn) {
-    if(dfn.dfnPanel) {
-        hideDfnPanel(dfn);
-    } else {
-        showDfnPanel(dfn);
-    }
-}
-
-function insertDfnPopupAction(dfn) {
-    dfn.setAttribute('role', 'button');
-    dfn.setAttribute('aria-expanded', 'false')
-    dfn.tabIndex = 0;
-    dfn.classList.add('has-dfn-panel');
-    dfn.addEventListener('click', (event) => {
-        toggleDfnPanel(dfn);
-        event.stopPropagation();
-    });
-    dfn.addEventListener('keypress', (event) => {
-        const kc = event.keyCode;
-        // 32->Space, 13->Enter
-        if(kc == 32 || kc == 13) {
-            toggleDfnPanel(dfn);
-            event.stopPropagation();
-            event.preventDefault();
-        }
-    });
+function unpinDfnPanel(dfnPanel) {
+    dfnPanel.classList.remove("activated");
 }
 
 function refocusOnTarget(event) {
@@ -1190,21 +1116,6 @@ function refocusOnTarget(event) {
         // This is needed after browser scrolls to the destination.
         target.focus();
     });
-}
-
-// TODO: shared util
-// Returns the root-level absolute position {left and top} of element.
-function getBounds(el, relativeTo=document.body) {
-    const relativeRect = relativeTo.getBoundingClientRect();
-    const elRect = el.getBoundingClientRect();
-    const top = elRect.top - relativeRect.top;
-    const left = elRect.left - relativeRect.left;
-    return {
-        top,
-        left,
-        bottom: top + elRect.height,
-        right: left + elRect.width,
-    }
 }
 
 function scrollToTargetAndHighlight(event) {
@@ -1458,7 +1369,7 @@ function mkRefHint(link, ref) {
         class: "ref-hint",
         id: `ref-hint-for-${safeUrl}`,
         "data-for": url,
-        "aria-labelled-by": `ref-hint-for-${safeUrl}`,
+        "aria-label": `Reference details for ${ref.displayText}`,
     },
         mk.ul({},
             dfnTextElements,
