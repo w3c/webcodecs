@@ -4188,10 +4188,10 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
             2. Let |heightScale| be the result of dividing |defaultDisplayWidth|
                 by |defaultVisibleRect|.{{DOMRect/height}}.
         3. Let |displayWidth| be
-            `|frame|'s {{VideoFrame/[[visible width]]}} * |widthScale|`, rounded
+            |frame|'s {{VideoFrame/[[visible width]]}} * |widthScale|, rounded
             to the nearest integer.
         4. Let |displayHeight| be
-            `|frame|'s {{VideoFrame/[[visible height]]}} * |heightScale|`,
+            |frame|'s {{VideoFrame/[[visible height]]}} * |heightScale|,
             rounded to the nearest integer.
         5. If |displayWidth| is equal to `0` or |displayHeight| is equal to `0`,
             throw a {{TypeError}}.
@@ -4235,16 +4235,16 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
         rounding ties towards positive infinity.
     2. Let |fullTurns| be the greatest multiple of `360` less than or equal to
         |alignedRotation|.
-    3. Return `|alignedRotation| - |fullTurns|`.
+    3. Return |alignedRotation| - |fullTurns|.
 
 : <dfn for=VideoFrame>Add Rotations</dfn> (with |baseRotation|, |baseFlip|,
     and |rotation|)
 ::  1. If |baseFlip| is `false`, let |combinedRotation| be
-        `|baseRotation| + |rotation|`. Otherwise, let |combinedRotation| be
-        `|baseRotation| - |rotation|`.
+        |baseRotation| + |rotation|. Otherwise, let |combinedRotation| be
+        |baseRotation| - |rotation|.
     2. Let |fullTurns| be the greatest multiple of `360` less than or equal to
         |combinedRotation|.
-    3. Return `|combinedRotation| - |fullTurns|`.
+    3. Return |combinedRotation| - |fullTurns|.
 
 : <dfn for=VideoFrame>Parse VideoFrameCopyToOptions</dfn> (with |options|)
 ::  1. Let |defaultRect| be the result of performing the getter steps for
@@ -5958,7 +5958,7 @@ interface ImageDecoder {
             timestamp:
                 1. If |encodedFrame| is a still image assign `0` to |timestamp|.
                 2. If |encodedFrame| is a constant rate animated image and
-                    |duration| is not `null`, assign `|frameIndex| * |duration|` to
+                    |duration| is not `null`, assign |frameIndex| * |duration| to
                     |timestamp|.
                 3. If a |timestamp| can otherwise be trivially generated from
                     metadata without further decoding, assign that to |timestamp|.
@@ -6027,7 +6027,7 @@ interface ImageDecoder {
         timestamp:
             1. If |encodedFrame| is a still image assign `0` to |timestamp|.
             2. If |encodedFrame| is a constant rate animated image and
-                |duration| is not `null`, assign `|frameIndex| * |duration|` to
+                |duration| is not `null`, assign |frameIndex| * |duration| to
                 |timestamp|.
             3. If a |timestamp| can otherwise be trivially generated from
                 metadata without further decoding, assign that to |timestamp|.
