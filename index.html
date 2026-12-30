@@ -7,7 +7,7 @@
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
   <meta content="Bikeshed version b7db7e507, updated Mon Dec 21 19:47:47 2026 -0800" name="generator">
   <link href="https://www.w3.org/TR/webcodecs/" rel="canonical">
-  <meta content="ae37d8a5c029bf1f8dac4982f2c2fda612bd3925" name="revision">
+  <meta content="791937604e95c3259ff209879d877c30ef5977a5" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>
@@ -6181,11 +6181,11 @@ by <var>defaultVisibleRect</var>.<code class="idl"><a data-link-type="idl" href=
          </ol>
         <li data-md>
          <p>Let <var>displayWidth</var> be
-<code>|frame|'s {{VideoFrame/[[visible width]]}} * |widthScale|</code>, rounded
+<var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-width-slot" id="ref-for-dom-videoframe-visible-width-slot⑧">[[visible width]]</a></code> * <var>widthScale</var>, rounded
 to the nearest integer.</p>
         <li data-md>
          <p>Let <var>displayHeight</var> be
-<code>|frame|'s {{VideoFrame/[[visible height]]}} * |heightScale|</code>,
+<var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-height-slot" id="ref-for-dom-videoframe-visible-height-slot⑧">[[visible height]]</a></code> * <var>heightScale</var>,
 rounded to the nearest integer.</p>
         <li data-md>
          <p>If <var>displayWidth</var> is equal to <code>0</code> or <var>displayHeight</var> is equal to <code>0</code>,
@@ -6246,8 +6246,8 @@ in <var>clone</var>.</p>
       <li data-md>
        <p>Assign <code>0</code> to <var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-coded-width-slot" id="ref-for-dom-videoframe-coded-width-slot⑦">[[coded width]]</a></code>,
 <code class="idl"><a data-link-type="idl" href="#dom-videoframe-coded-height-slot" id="ref-for-dom-videoframe-coded-height-slot⑦">[[coded height]]</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-left-slot" id="ref-for-dom-videoframe-visible-left-slot⑤">[[visible left]]</a></code>,
-<code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-top-slot" id="ref-for-dom-videoframe-visible-top-slot⑤">[[visible top]]</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-width-slot" id="ref-for-dom-videoframe-visible-width-slot⑧">[[visible width]]</a></code>,
-<code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-height-slot" id="ref-for-dom-videoframe-visible-height-slot⑧">[[visible height]]</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframe-rotation-slot" id="ref-for-dom-videoframe-rotation-slot①⓪">[[rotation]]</a></code>,
+<code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-top-slot" id="ref-for-dom-videoframe-visible-top-slot⑤">[[visible top]]</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-width-slot" id="ref-for-dom-videoframe-visible-width-slot⑨">[[visible width]]</a></code>,
+<code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-height-slot" id="ref-for-dom-videoframe-visible-height-slot⑨">[[visible height]]</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframe-rotation-slot" id="ref-for-dom-videoframe-rotation-slot①⓪">[[rotation]]</a></code>,
 <code class="idl"><a data-link-type="idl" href="#dom-videoframe-display-width-slot" id="ref-for-dom-videoframe-display-width-slot⑨">[[display width]]</a></code>, and <code class="idl"><a data-link-type="idl" href="#dom-videoframe-display-height-slot" id="ref-for-dom-videoframe-display-height-slot⑨">[[display height]]</a></code>.</p>
       <li data-md>
        <p>Assign <code>false</code> to <var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-flip-slot" id="ref-for-dom-videoframe-flip-slot⑨">[[flip]]</a></code>.</p>
@@ -6264,7 +6264,7 @@ rounding ties towards positive infinity.</p>
        <p>Let <var>fullTurns</var> be the greatest multiple of <code>360</code> less than or equal to
 <var>alignedRotation</var>.</p>
       <li data-md>
-       <p>Return <code>|alignedRotation| - |fullTurns|</code>.</p>
+       <p>Return <var>alignedRotation</var> - <var>fullTurns</var>.</p>
      </ol>
     <dt data-md><dfn class="dfn-paneled" data-dfn-for="VideoFrame" data-dfn-type="dfn" data-noexport id="videoframe-add-rotations">Add Rotations</dfn> (with <var>baseRotation</var>, <var>baseFlip</var>,
 and <var>rotation</var>)
@@ -6272,13 +6272,13 @@ and <var>rotation</var>)
      <ol>
       <li data-md>
        <p>If <var>baseFlip</var> is <code>false</code>, let <var>combinedRotation</var> be
-<code>|baseRotation| + |rotation|</code>. Otherwise, let <var>combinedRotation</var> be
-<code>|baseRotation| - |rotation|</code>.</p>
+<var>baseRotation</var> + <var>rotation</var>. Otherwise, let <var>combinedRotation</var> be
+<var>baseRotation</var> - <var>rotation</var>.</p>
       <li data-md>
        <p>Let <var>fullTurns</var> be the greatest multiple of <code>360</code> less than or equal to
 <var>combinedRotation</var>.</p>
       <li data-md>
-       <p>Return <code>|combinedRotation| - |fullTurns|</code>.</p>
+       <p>Return <var>combinedRotation</var> - <var>fullTurns</var>.</p>
      </ol>
     <dt data-md><dfn class="dfn-paneled" data-dfn-for="VideoFrame" data-dfn-type="dfn" data-noexport id="videoframe-parse-videoframecopytooptions">Parse VideoFrameCopyToOptions</dfn> (with <var>options</var>)
     <dd data-md>
@@ -6552,15 +6552,15 @@ is equal to one of <code class="idl"><a data-link-type="idl" href="#dom-videopix
         <li data-md>
          <p>Assign <var>format</var> to <code class="idl"><a data-link-type="idl" href="#dom-videoframe-format-slot" id="ref-for-dom-videoframe-format-slot①⑥">[[format]]</a></code>.</p>
         <li data-md>
-         <p>Let <var>width</var> be <var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-width-slot" id="ref-for-dom-videoframe-visible-width-slot⑨">[[visible width]]</a></code>.</p>
+         <p>Let <var>width</var> be <var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-width-slot" id="ref-for-dom-videoframe-visible-width-slot①⓪">[[visible width]]</a></code>.</p>
         <li data-md>
-         <p>Let <var>height</var> be <var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-height-slot" id="ref-for-dom-videoframe-visible-height-slot⑨">[[visible height]]</a></code>.</p>
+         <p>Let <var>height</var> be <var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-height-slot" id="ref-for-dom-videoframe-visible-height-slot①⓪">[[visible height]]</a></code>.</p>
         <li data-md>
          <p>Assign <var>width</var>, <var>height</var>, 0, 0, <var>width</var>, <var>height</var>, <var>width</var>, and
 <var>height</var> to <code class="idl"><a data-link-type="idl" href="#dom-videoframe-coded-width-slot" id="ref-for-dom-videoframe-coded-width-slot⑨">[[coded width]]</a></code>,
 <code class="idl"><a data-link-type="idl" href="#dom-videoframe-coded-height-slot" id="ref-for-dom-videoframe-coded-height-slot⑨">[[coded height]]</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-left-slot" id="ref-for-dom-videoframe-visible-left-slot⑥">[[visible left]]</a></code>,
-<code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-top-slot" id="ref-for-dom-videoframe-visible-top-slot⑥">[[visible top]]</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-width-slot" id="ref-for-dom-videoframe-visible-width-slot①⓪">[[visible width]]</a></code>,
-and <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-height-slot" id="ref-for-dom-videoframe-visible-height-slot①⓪">[[visible height]]</a></code> respectively.</p>
+<code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-top-slot" id="ref-for-dom-videoframe-visible-top-slot⑥">[[visible top]]</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-width-slot" id="ref-for-dom-videoframe-visible-width-slot①①">[[visible width]]</a></code>,
+and <code class="idl"><a data-link-type="idl" href="#dom-videoframe-visible-height-slot" id="ref-for-dom-videoframe-visible-height-slot①①">[[visible height]]</a></code> respectively.</p>
         <li data-md>
          <p>Assign <var>frame</var>’s <code class="idl"><a data-link-type="idl" href="#dom-videoframe-duration-slot" id="ref-for-dom-videoframe-duration-slot⑦">[[duration]]</a></code> and <var>frame</var>’s
 <code class="idl"><a data-link-type="idl" href="#dom-videoframe-timestamp-slot" id="ref-for-dom-videoframe-timestamp-slot⑦">[[timestamp]]</a></code> to <code class="idl"><a data-link-type="idl" href="#dom-videoframe-duration-slot" id="ref-for-dom-videoframe-duration-slot⑧">[[duration]]</a></code> and
@@ -8288,7 +8288,7 @@ timestamp:</p>
            <p>If <var>encodedFrame</var> is a still image assign <code>0</code> to <var>timestamp</var>.</p>
           <li data-md>
            <p>If <var>encodedFrame</var> is a constant rate animated image and
-<var>duration</var> is not <code>null</code>, assign <code>|frameIndex| * |duration|</code> to
+<var>duration</var> is not <code>null</code>, assign <var>frameIndex</var> * <var>duration</var> to
 <var>timestamp</var>.</p>
           <li data-md>
            <p>If a <var>timestamp</var> can otherwise be trivially generated from
@@ -8398,7 +8398,7 @@ timestamp:</p>
          <p>If <var>encodedFrame</var> is a still image assign <code>0</code> to <var>timestamp</var>.</p>
         <li data-md>
          <p>If <var>encodedFrame</var> is a constant rate animated image and
-<var>duration</var> is not <code>null</code>, assign <code>|frameIndex| * |duration|</code> to
+<var>duration</var> is not <code>null</code>, assign <var>frameIndex</var> * <var>duration</var> to
 <var>timestamp</var>.</p>
         <li data-md>
          <p>If a <var>timestamp</var> can otherwise be trivially generated from
@@ -11722,10 +11722,10 @@ let dfnPanelData = {
 "dom-videoframe-videoframe-data-init-init": {"dfnID":"dom-videoframe-videoframe-data-init-init","dfnText":"init","external":false,"refSections":[],"url":"#dom-videoframe-videoframe-data-init-init"},
 "dom-videoframe-videoframe-image-init-image": {"dfnID":"dom-videoframe-videoframe-image-init-image","dfnText":"image","external":false,"refSections":[],"url":"#dom-videoframe-videoframe-image-init-image"},
 "dom-videoframe-videoframe-image-init-init": {"dfnID":"dom-videoframe-videoframe-image-init-init","dfnText":"init","external":false,"refSections":[],"url":"#dom-videoframe-videoframe-image-init-init"},
-"dom-videoframe-visible-height-slot": {"dfnID":"dom-videoframe-visible-height-slot","dfnText":"[[visible height]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframe-visible-height-slot"}],"title":"7.8. VideoEncoderConfig"},{"refs":[{"id":"ref-for-dom-videoframe-visible-height-slot①"},{"id":"ref-for-dom-videoframe-visible-height-slot②"},{"id":"ref-for-dom-videoframe-visible-height-slot③"},{"id":"ref-for-dom-videoframe-visible-height-slot④"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframe-visible-height-slot⑤"}],"title":"9.4.3. Attributes"},{"refs":[{"id":"ref-for-dom-videoframe-visible-height-slot⑥"},{"id":"ref-for-dom-videoframe-visible-height-slot⑦"},{"id":"ref-for-dom-videoframe-visible-height-slot⑧"},{"id":"ref-for-dom-videoframe-visible-height-slot⑨"},{"id":"ref-for-dom-videoframe-visible-height-slot①⓪"}],"title":"9.4.6. Algorithms"}],"url":"#dom-videoframe-visible-height-slot"},
+"dom-videoframe-visible-height-slot": {"dfnID":"dom-videoframe-visible-height-slot","dfnText":"[[visible height]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframe-visible-height-slot"}],"title":"7.8. VideoEncoderConfig"},{"refs":[{"id":"ref-for-dom-videoframe-visible-height-slot①"},{"id":"ref-for-dom-videoframe-visible-height-slot②"},{"id":"ref-for-dom-videoframe-visible-height-slot③"},{"id":"ref-for-dom-videoframe-visible-height-slot④"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframe-visible-height-slot⑤"}],"title":"9.4.3. Attributes"},{"refs":[{"id":"ref-for-dom-videoframe-visible-height-slot⑥"},{"id":"ref-for-dom-videoframe-visible-height-slot⑦"},{"id":"ref-for-dom-videoframe-visible-height-slot⑧"},{"id":"ref-for-dom-videoframe-visible-height-slot⑨"},{"id":"ref-for-dom-videoframe-visible-height-slot①⓪"},{"id":"ref-for-dom-videoframe-visible-height-slot①①"}],"title":"9.4.6. Algorithms"}],"url":"#dom-videoframe-visible-height-slot"},
 "dom-videoframe-visible-left-slot": {"dfnID":"dom-videoframe-visible-left-slot","dfnText":"[[visible left]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframe-visible-left-slot"}],"title":"9.4.1. Internal Slots"},{"refs":[{"id":"ref-for-dom-videoframe-visible-left-slot①"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframe-visible-left-slot②"}],"title":"9.4.3. Attributes"},{"refs":[{"id":"ref-for-dom-videoframe-visible-left-slot③"},{"id":"ref-for-dom-videoframe-visible-left-slot④"},{"id":"ref-for-dom-videoframe-visible-left-slot⑤"},{"id":"ref-for-dom-videoframe-visible-left-slot⑥"}],"title":"9.4.6. Algorithms"}],"url":"#dom-videoframe-visible-left-slot"},
 "dom-videoframe-visible-top-slot": {"dfnID":"dom-videoframe-visible-top-slot","dfnText":"[[visible top]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframe-visible-top-slot"}],"title":"9.4.1. Internal Slots"},{"refs":[{"id":"ref-for-dom-videoframe-visible-top-slot①"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframe-visible-top-slot②"}],"title":"9.4.3. Attributes"},{"refs":[{"id":"ref-for-dom-videoframe-visible-top-slot③"},{"id":"ref-for-dom-videoframe-visible-top-slot④"},{"id":"ref-for-dom-videoframe-visible-top-slot⑤"},{"id":"ref-for-dom-videoframe-visible-top-slot⑥"}],"title":"9.4.6. Algorithms"}],"url":"#dom-videoframe-visible-top-slot"},
-"dom-videoframe-visible-width-slot": {"dfnID":"dom-videoframe-visible-width-slot","dfnText":"[[visible width]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframe-visible-width-slot"}],"title":"7.8. VideoEncoderConfig"},{"refs":[{"id":"ref-for-dom-videoframe-visible-width-slot①"},{"id":"ref-for-dom-videoframe-visible-width-slot②"},{"id":"ref-for-dom-videoframe-visible-width-slot③"},{"id":"ref-for-dom-videoframe-visible-width-slot④"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframe-visible-width-slot⑤"}],"title":"9.4.3. Attributes"},{"refs":[{"id":"ref-for-dom-videoframe-visible-width-slot⑥"},{"id":"ref-for-dom-videoframe-visible-width-slot⑦"},{"id":"ref-for-dom-videoframe-visible-width-slot⑧"},{"id":"ref-for-dom-videoframe-visible-width-slot⑨"},{"id":"ref-for-dom-videoframe-visible-width-slot①⓪"}],"title":"9.4.6. Algorithms"}],"url":"#dom-videoframe-visible-width-slot"},
+"dom-videoframe-visible-width-slot": {"dfnID":"dom-videoframe-visible-width-slot","dfnText":"[[visible width]]","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframe-visible-width-slot"}],"title":"7.8. VideoEncoderConfig"},{"refs":[{"id":"ref-for-dom-videoframe-visible-width-slot①"},{"id":"ref-for-dom-videoframe-visible-width-slot②"},{"id":"ref-for-dom-videoframe-visible-width-slot③"},{"id":"ref-for-dom-videoframe-visible-width-slot④"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframe-visible-width-slot⑤"}],"title":"9.4.3. Attributes"},{"refs":[{"id":"ref-for-dom-videoframe-visible-width-slot⑥"},{"id":"ref-for-dom-videoframe-visible-width-slot⑦"},{"id":"ref-for-dom-videoframe-visible-width-slot⑧"},{"id":"ref-for-dom-videoframe-visible-width-slot⑨"},{"id":"ref-for-dom-videoframe-visible-width-slot①⓪"},{"id":"ref-for-dom-videoframe-visible-width-slot①①"}],"title":"9.4.6. Algorithms"}],"url":"#dom-videoframe-visible-width-slot"},
 "dom-videoframe-visiblerect": {"dfnID":"dom-videoframe-visiblerect","dfnText":"visibleRect","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframe-visiblerect"}],"title":"9.4. VideoFrame Interface"},{"refs":[{"id":"ref-for-dom-videoframe-visiblerect①"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframe-visiblerect②"}],"title":"9.4.3. Attributes"},{"refs":[{"id":"ref-for-dom-videoframe-visiblerect③"},{"id":"ref-for-dom-videoframe-visiblerect④"}],"title":"9.4.6. Algorithms"},{"refs":[{"id":"ref-for-dom-videoframe-visiblerect⑤"},{"id":"ref-for-dom-videoframe-visiblerect⑥"}],"title":"9.5. VideoFrame Dimensions and Memory Layout"},{"refs":[{"id":"ref-for-dom-videoframe-visiblerect⑦"}],"title":"9.6. VideoFrame CopyTo() Options"},{"refs":[{"id":"ref-for-dom-videoframe-visiblerect⑧"}],"title":"9.7. DOMRects in VideoFrame"},{"refs":[{"id":"ref-for-dom-videoframe-visiblerect⑨"},{"id":"ref-for-dom-videoframe-visiblerect①⓪"},{"id":"ref-for-dom-videoframe-visiblerect①①"},{"id":"ref-for-dom-videoframe-visiblerect①②"},{"id":"ref-for-dom-videoframe-visiblerect①③"},{"id":"ref-for-dom-videoframe-visiblerect①④"},{"id":"ref-for-dom-videoframe-visiblerect①⑤"},{"id":"ref-for-dom-videoframe-visiblerect①⑥"},{"id":"ref-for-dom-videoframe-visiblerect①⑦"},{"id":"ref-for-dom-videoframe-visiblerect①⑧"},{"id":"ref-for-dom-videoframe-visiblerect①⑨"},{"id":"ref-for-dom-videoframe-visiblerect②⓪"},{"id":"ref-for-dom-videoframe-visiblerect②①"},{"id":"ref-for-dom-videoframe-visiblerect②②"},{"id":"ref-for-dom-videoframe-visiblerect②③"},{"id":"ref-for-dom-videoframe-visiblerect②④"},{"id":"ref-for-dom-videoframe-visiblerect②⑤"},{"id":"ref-for-dom-videoframe-visiblerect②⑥"},{"id":"ref-for-dom-videoframe-visiblerect②⑦"},{"id":"ref-for-dom-videoframe-visiblerect②⑧"}],"title":"9.9. Pixel Format"}],"url":"#dom-videoframe-visiblerect"},
 "dom-videoframebufferinit-codedheight": {"dfnID":"dom-videoframebufferinit-codedheight","dfnText":"codedHeight","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframebufferinit-codedheight"},{"id":"ref-for-dom-videoframebufferinit-codedheight①"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframebufferinit-codedheight②"},{"id":"ref-for-dom-videoframebufferinit-codedheight③"}],"title":"9.4.6. Algorithms"}],"url":"#dom-videoframebufferinit-codedheight"},
 "dom-videoframebufferinit-codedwidth": {"dfnID":"dom-videoframebufferinit-codedwidth","dfnText":"codedWidth","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframebufferinit-codedwidth"},{"id":"ref-for-dom-videoframebufferinit-codedwidth①"},{"id":"ref-for-dom-videoframebufferinit-codedwidth②"},{"id":"ref-for-dom-videoframebufferinit-codedwidth③"}],"title":"9.4.2. Constructors"},{"refs":[{"id":"ref-for-dom-videoframebufferinit-codedwidth④"},{"id":"ref-for-dom-videoframebufferinit-codedwidth⑤"}],"title":"9.4.6. Algorithms"}],"url":"#dom-videoframebufferinit-codedwidth"},
