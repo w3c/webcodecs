@@ -1557,7 +1557,7 @@ Methods {#videoencoder-methods}
     2. If {{VideoEncoder/[[state]]}} is not `"configured"`, throw an
         {{InvalidStateError}}.
     3. If {{VideoEncoder/[[active orientation]]}} is not `null` and does not match
-        |frame|'s {{VideoFrame/[[rotation]]}} and {{VideoFrame/[[flip]]}} throw a
+        |frame|'s {{VideoFrame/[[rotation]]}} and {{VideoFrame/[[flip]]}}, throw a
         {{DataError}}.
     4. If {{VideoEncoder/[[active orientation]]}} is `null`, set it to |frame|'s
         {{VideoFrame/[[rotation]]}} and {{VideoFrame/[[flip]]}}.
@@ -2670,7 +2670,7 @@ enum EncodedAudioChunkType {
         {{EncodedAudioChunk/[[duration]]}}, or assign `null` otherwise.
     4. Assign `init.data.byteLength` to {{EncodedAudioChunk/[[byte length]]}};
     5. If |init|.{{EncodedAudioChunkInit/transfer}} contains an {{ArrayBuffer}}
-        referenced by |init|.{{EncodedAudioChunkInit/data}} the User Agent
+        referenced by |init|.{{EncodedAudioChunkInit/data}}, the User Agent
         <em class="rfc2119">MAY</em> choose to:
           1. Let |resource| be a new [=media resource=] referencing sample data
                in |init|.{{EncodedAudioChunkInit/data}}.
@@ -2777,7 +2777,7 @@ enum EncodedVideoChunkType {
         {{EncodedVideoChunk/[[duration]]}}.
     4. Assign `init.data.byteLength` to {{EncodedVideoChunk/[[byte length]]}};
     5. If |init|.{{EncodedVideoChunkInit/transfer}} contains an {{ArrayBuffer}}
-        referenced by |init|.{{EncodedVideoChunkInit/data}} the User Agent
+        referenced by |init|.{{EncodedVideoChunkInit/data}}, the User Agent
         <em class="rfc2119">MAY</em> choose to:
           1. Let |resource| be a new [=media resource=] referencing sample data
                in |init|.{{EncodedVideoChunkInit/data}}.
@@ -2973,7 +2973,7 @@ dictionary AudioDataInit {
     6. Assign |init|.{{AudioDataInit/timestamp}} to
         {{AudioData/[[timestamp]]}}.
     7. If |init|.{{AudioDataInit/transfer}} contains an {{ArrayBuffer}}
-        referenced by |init|.{{AudioDataInit/data}} the User Agent
+        referenced by |init|.{{AudioDataInit/data}}, the User Agent
         <em class="rfc2119">MAY</em> choose to:
         1. Let |resource| be a new [=media resource=] referencing sample data
             in |init|.{{AudioDataInit/data}}.
@@ -3152,7 +3152,7 @@ dictionary AudioDataInit {
 
 : To check if a {{AudioDataInit}} is a
     <dfn>valid AudioDataInit</dfn>, run these steps:
-:: 1. If {{AudioDataInit/sampleRate}} less than or equal to `0`, return `false`.
+:: 1. If {{AudioDataInit/sampleRate}} is less than or equal to `0`, return `false`.
     2. If {{AudioDataInit/numberOfFrames}} = `0`, return `false`.
     3. If {{AudioDataInit/numberOfChannels}} = `0`, return `false`.
     4. Verify {{AudioDataInit/data}} has enough data by running the following
@@ -3412,7 +3412,7 @@ When decoding, the ordering of the audio channels in the resulting {{AudioData}}
 
 When encoding, the ordering of the audio channels in the resulting
 {{EncodedAudioChunk}} <em class="rfc2119">MUST</em> be the same as what is
-preset in the given {{AudioData}}.
+present in the given {{AudioData}}.
 
 In other terms, no channel reordering is performed when encoding and decoding.
 
@@ -3678,7 +3678,7 @@ dictionary VideoFrameMetadata {
      1. If |transferable| is [=BufferSource/detached=],
          then throw a {{DataCloneError}} {{DOMException}}.
 14. If |init|.{{VideoFrameBufferInit/transfer}} contains an {{ArrayBuffer}}
-    referenced by |data| the User Agent <em class="rfc2119">MAY</em> choose to:
+    referenced by |data|, the User Agent <em class="rfc2119">MAY</em> choose to:
     1. Let |resource| be a new [=media resource=] referencing pixel data in
         |data|.
 15. Otherwise:
@@ -3902,7 +3902,7 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
 
     When invoked, run these steps:
     1. If {{platform object/[[Detached]]}} is `true`, return a promise rejected
-        with a {{InvalidStateError}} {{DOMException}}.
+        with an {{InvalidStateError}} {{DOMException}}.
     2. If {{VideoFrame/[[format]]}} is `null` and |options|.{{VideoFrameCopyToOptions/format}} does not [=map/exist=], return a promise rejected with a
         {{NotSupportedError}} {{DOMException}}.
     3. Let |combinedLayout| be the result of running the [=Parse
@@ -4035,8 +4035,8 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
         provided |overrideColorSpace| with guessed values as determined by implementer
         defined heuristics.
 
-    2. Otherwise, if {{VideoFrame/[[format]]}} is an [=RGB format=] return a new
-        instance of the [=sRGB Color Space=]
+    2. Otherwise, if {{VideoFrame/[[format]]}} is an [=RGB format=], return a new
+        instance of the [=sRGB Color Space=].
     3. Otherwise, return a new instance of the [=REC709 Color Space=].
 
 : <dfn>Validate VideoFrameInit</dfn> (with |format|, |codedWidth|, and
@@ -4049,7 +4049,7 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
         3. If any attribute of {{VideoFrameInit/visibleRect}} is negative or
             not finite, return `false`.
         4. If {{VideoFrameInit/visibleRect}}.{{DOMRectInit/width}} == `0` or
-            {{VideoFrameInit/visibleRect}}.{{DOMRectInit/height}} == `0` return
+            {{VideoFrameInit/visibleRect}}.{{DOMRectInit/height}} == `0`, return
             `false`.
         5. If {{VideoFrameInit/visibleRect}}.{{DOMRectInit/y}} +
             {{VideoFrameInit/visibleRect}}.{{DOMRectInit/height}} >
@@ -4057,7 +4057,7 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
         6. If {{VideoFrameInit/visibleRect}}.{{DOMRectInit/x}} +
             {{VideoFrameInit/visibleRect}}.{{DOMRectInit/width}} >
             |codedWidth|, return `false`.
-    2. If |codedWidth| = 0 or |codedHeight| = 0,return `false`.
+    2. If |codedWidth| = 0 or |codedHeight| = 0, return `false`.
     3. If only one of {{VideoFrameInit/displayWidth}} or
         {{VideoFrameInit/displayHeight}} [=map/exists=], return `false`.
     4. If {{VideoFrameInit/displayWidth}} == `0` or
@@ -4067,7 +4067,7 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
 : To check if a {{VideoFrameBufferInit}} is a
     <dfn>valid VideoFrameBufferInit</dfn>, run these steps:
 :: 1. If {{VideoFrameBufferInit/codedWidth}} = 0 or
-        {{VideoFrameBufferInit/codedHeight}} = 0,return `false`.
+        {{VideoFrameBufferInit/codedHeight}} = 0, return `false`.
     2. If any attribute of {{VideoFrameBufferInit/visibleRect}} is negative or
         not finite, return `false`.
     3. If {{VideoFrameBufferInit/visibleRect}}.{{DOMRectInit/y}} +
@@ -4087,7 +4087,7 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
 :: 1. Let |format| be |otherFrame|.{{VideoFrame/format}}.
     2. If |init|.{{VideoFrameInit/alpha}} is {{AlphaOption/discard}},
         assign |otherFrame|.{{VideoFrame/format}}'s [=equivalent opaque format=]
-        |format|.
+        to |format|.
     3. Let |validInit| be the result of running the [=Validate VideoFrameInit=]
         algorithm with |format| and |otherFrame|'s
         {{VideoFrame/[[coded width]]}} and {{VideoFrame/[[coded height]]}}.
@@ -4134,7 +4134,7 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
         {{VideoFrame/[[resource reference]]}}.
     6. If |init|.{{VideoFrameInit/alpha}} is {{AlphaOption/discard}}, assign
         |format|'s [=equivalent opaque format=] to |format|.
-    7. Assign |format| to {{VideoFrame/[[format]]}}
+    7. Assign |format| to {{VideoFrame/[[format]]}}.
     8. Assign |codedWidth| and |codedHeight| to |frame|'s
         {{VideoFrame/[[coded width]]}} and {{VideoFrame/[[coded height]]}}
         respectively.
@@ -4407,10 +4407,10 @@ A <dfn>computed plane layout</dfn> is a [=struct=] that consists of:
 
 : <dfn>Convert PredefinedColorSpace to VideoColorSpace</dfn> (with |colorSpace|)
  :: 1. Assert: |colorSpace| is equal to one of {{srgb}} or {{display-p3}}.
-    2. If |colorSpace| is equal to {{srgb}} return a new instance of the
-        [=sRGB Color Space=]
-    3. If |colorSpace| is equal to {{display-p3}} return a new instance of the
-        [=Display P3 Color Space=]
+    2. If |colorSpace| is equal to {{srgb}}, return a new instance of the
+        [=sRGB Color Space=].
+    3. If |colorSpace| is equal to {{display-p3}}, return a new instance of the
+        [=Display P3 Color Space=].
 
 : <dfn for=VideoFrame>Convert to RGB frame</dfn> (with |frame|, |format| and |colorSpace|)
  :: 1. This algorithm <em class="rfc2119">MUST</em> be called only if |format|
@@ -5602,7 +5602,7 @@ interface ImageDecoder {
     support any particular type.
 
     When invoked, run these steps:
-    1. If |init| is not [=valid ImageDecoderInit=], throw a {{TypeError}}.
+    1. If |init| is not a [=valid ImageDecoderInit=], throw a {{TypeError}}.
     2. If |init|.{{ImageDecoderInit/transfer}} contains more than one reference
         to the same {{ArrayBuffer}}, then throw a {{DataCloneError}} {{DOMException}}.
     3. For each |transferable| in |init|.{{ImageDecoderInit/transfer}}:
@@ -5646,7 +5646,7 @@ interface ImageDecoder {
     18. Otherwise:
         1. Assert that `init.data` is of type {{BufferSource}}.
         2. If |init|.{{ImageDecoderInit/transfer}} contains an {{ArrayBuffer}}
-            referenced by |init|.{{ImageDecoderInit/data}} the User Agent
+            referenced by |init|.{{ImageDecoderInit/data}}, the User Agent
             <em class="rfc2119">MAY</em> choose to:
             1. Let {{ImageDecoder/[[encoded data]]}} reference bytes in |data|
                 representing an encoded image.
@@ -5813,7 +5813,7 @@ interface ImageDecoder {
     2. If {{ImageDecoder/[[encoded data]]}} does not contain enough data to
         determine the number of tracks:
         1. If {{ImageDecoder/complete}} is `true`, [=queue a task=] to run the
-            [=ImageDecoder/Close ImageDecoder=] algorithm with a
+            [=ImageDecoder/Close ImageDecoder=] algorithm with an
             {{InvalidStateError}} {{DOMException}}.
         2. Abort these steps.
     3. If the number of tracks is found to be `0`:
@@ -5963,7 +5963,7 @@ interface ImageDecoder {
                 3. If a |timestamp| can otherwise be trivially generated from
                     metadata without further decoding, assign that to |timestamp|.
                 4. Otherwise, assign `0` to |timestamp|.
-        4. If {{ImageDecoder/[[encoded data]]}} contains orientation metadata
+        4. If {{ImageDecoder/[[encoded data]]}} contains orientation metadata,
             describe it as |rotation| and |flip|, otherwise set |rotation| to 0
             and |flip| to false.
         5. Assign {{ImageDecodeResult/image}} with the result of running the
@@ -6032,7 +6032,7 @@ interface ImageDecoder {
             3. If a |timestamp| can otherwise be trivially generated from
                 metadata without further decoding, assign that to |timestamp|.
             4. Otherwise, assign `0` to |timestamp|.
-    17. If {{ImageDecoder/[[encoded data]]}} contains orientation metadata
+    17. If {{ImageDecoder/[[encoded data]]}} contains orientation metadata,
         describe it as |rotation| and |flip|, otherwise set |rotation| to 0
         and |flip| to false.
     18. Assign {{ImageDecodeResult/image}} with the result of running the
